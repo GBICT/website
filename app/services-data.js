@@ -4,48 +4,6 @@
 
 const services = [
   {
-    slug: 'business-advisory',
-    title: { en: 'Business advice & process flow', nl: 'Bedrijfsadvies & doorstroming' },
-    statement: {
-      en: 'We find where work gets stuck in your business, and make it flow again.',
-      nl: 'We vinden waar het werk in je bedrijf vastloopt, en zorgen dat het weer doorstroomt.',
-    },
-    summary: {
-      en: 'Independent advice on your processes and systems. We map how work moves through your organisation, show where time and money leak away, and give you a clear plan to fix it.',
-      nl: 'Onafhankelijk advies over je processen en systemen. We brengen in kaart hoe het werk door je organisatie loopt, laten zien waar tijd en geld weglekken, en geven je een helder plan om het op te lossen.',
-    },
-    body: {
-      en: [
-        'In most growing businesses the work does not get stuck on one big problem, but on a dozen small ones. Information is typed in twice, a job waits because someone is on holiday, planning lives in one person’s head, and every department uses its own list. Nobody chose it that way, it simply grew. The result is that your people spend their days chasing, checking and calling, instead of doing the work they were hired for.',
-        'We start with a conversation and then look at how the work really moves through your organisation, from the first customer contact to the invoice. We talk to the people who do the work, follow the information from desk to desk and system to system, and measure where it slows down. You get a clear picture of the bottlenecks, what each one costs you in time and money, and which steps make the biggest difference first.',
-        'You leave with a concrete plan, not a thick report. For each bottleneck we tell you whether a change in the way of working is enough, whether your current software can do it, or whether something new is worth building, and what that returns. You decide what happens next. Implementing it yourself is fine, and if you want us to build it, we know your business already and can start straight away.',
-      ],
-      nl: [
-        'In de meeste groeiende bedrijven loopt het werk niet vast op één groot probleem, maar op een stuk of tien kleine. Gegevens worden twee keer ingetypt, een klus wacht omdat iemand op vakantie is, de planning zit in het hoofd van één persoon, en elke afdeling werkt met een eigen lijstje. Niemand heeft daarvoor gekozen, het is zo gegroeid. Het gevolg is dat je mensen hun dag kwijt zijn aan najagen, controleren en bellen, in plaats van aan het werk waarvoor ze er zijn.',
-        'We beginnen met een gesprek en kijken daarna hoe het werk echt door je organisatie loopt, van het eerste klantcontact tot de factuur. We praten met de mensen die het werk doen, volgen de informatie van bureau naar bureau en van systeem naar systeem, en meten waar het blijft hangen. Je krijgt een helder beeld van de knelpunten, wat elk knelpunt je kost aan tijd en geld, en welke stappen als eerste het meeste verschil maken.',
-        'Je gaat weg met een concreet plan, geen dik rapport. Per knelpunt zeggen we of een andere werkwijze genoeg is, of je huidige software het kan, of dat er iets nieuws gebouwd moet worden, en wat dat oplevert. Jij beslist wat er daarna gebeurt. Zelf uitvoeren kan prima, en wil je dat wij het bouwen, dan kennen we je bedrijf al en kunnen we direct beginnen.',
-      ],
-    },
-    points: {
-      en: [
-        'A clear picture of where work gets stuck and what it costs you',
-        'Advice that fits your business, also when the answer is not new software',
-        'A concrete plan with priorities, so you know what to do first',
-        'It starts with a conversation, with no obligation',
-      ],
-      nl: [
-        'Een helder beeld van waar het werk vastloopt en wat het je kost',
-        'Advies dat past bij je bedrijf, ook als het antwoord geen nieuwe software is',
-        'Een concreet plan met prioriteiten, zodat je weet wat je als eerste doet',
-        'Het begint met een gesprek, vrijblijvend',
-      ],
-    },
-    closing: {
-      en: 'Less chasing, more flow. Starting with one conversation.',
-      nl: 'Minder najagen, meer doorstroming. Het begint met één gesprek.',
-    },
-  },
-  {
     slug: 'custom-software',
     title: { en: 'Custom software & applications', nl: 'Software op maat & applicaties' },
     statement: {
@@ -367,6 +325,59 @@ const services = [
   },
 ];
 
+// Standalone landing page for the ads (/advies). Same shape as a service, but
+// deliberately not in the services list, the sitemap or the navigation.
+const landingPages = [
+  {
+    slug: 'business-advisory',
+    title: { en: 'Business advice & process flow', nl: 'Bedrijfsadvies & doorstroming' },
+    statement: {
+      en: 'We find where work gets stuck in your business, and make it flow again.',
+      nl: 'We vinden waar het werk in je bedrijf vastloopt, en zorgen dat het weer doorstroomt.',
+    },
+    summary: {
+      en: 'Independent advice on your processes and systems. We map how work moves through your organisation, show where time and money leak away, and give you a clear plan to fix it.',
+      nl: 'Onafhankelijk advies over je processen en systemen. We brengen in kaart hoe het werk door je organisatie loopt, laten zien waar tijd en geld weglekken, en geven je een helder plan om het op te lossen.',
+    },
+    body: {
+      en: [
+        'In most growing businesses the work does not get stuck on one big problem, but on a dozen small ones. Information is typed in twice, a job waits because someone is on holiday, planning lives in one person’s head, and every department keeps its own list. Nobody chose it that way, it simply grew along with the business. The result is that your people spend their days chasing, checking and calling, instead of doing the work they were hired for, and you as the owner are the one everything still runs through.',
+        'We start with a conversation and then look at how the work really moves through your organisation, from the first customer contact to the final invoice. We talk to the people who do the work, follow the information from desk to desk and system to system, and measure where it slows down. You get a clear picture of the bottlenecks, what each one costs you in time and money, and which steps make the biggest difference first.',
+        'We look at the whole chain, not just at your software. How enquiries and quotes come in and get followed up. How planning and scheduling work, and who decides what. How information reaches the people on the road or on the shop floor. How hours, materials and costs are recorded and invoiced. Which systems, spreadsheets and paper forms you use, and where they overlap or contradict each other. And which reports you need to steer the business, and how long it takes to put them together.',
+        'The conversation and the analysis are the first step. Then you choose. You can carry out the plan yourself, or we solve the bottlenecks for you with software, automation and integrations that fit how your business works. After delivery we stay involved on a monthly basis: we keep everything running, keep building as your business grows, and you have one permanent point of contact who knows your business. So you never have to explain again how things work at your place.',
+        'You leave with a concrete plan, not a thick report. For each bottleneck we tell you whether a different way of working is enough, whether your current software can already do it, or whether something new is worth building, and what that returns. Our advice is independent. If the answer is not new software, we say so. You decide what happens next. Carrying it out yourself is fine, and if you want us to build it, we already know your business and can start straight away.',
+        'Our advice is meant for owners and directors of businesses with roughly ten to a hundred people, in sectors such as construction, installation, logistics, wholesale and services. Businesses that are growing, but notice that the growth is getting stuck in the daily operation. More work, more people, and yet the same problems every week. That is exactly where the most time and money can be won back.',
+      ],
+      nl: [
+        'In de meeste groeiende bedrijven loopt het werk niet vast op één groot probleem, maar op een stuk of tien kleine. Gegevens worden twee keer ingetypt, een klus wacht omdat iemand op vakantie is, de planning zit in het hoofd van één persoon, en elke afdeling werkt met een eigen lijstje. Niemand heeft daarvoor gekozen, het is meegegroeid met het bedrijf. Het gevolg is dat je mensen hun dag kwijt zijn aan najagen, controleren en bellen, in plaats van aan het werk waarvoor ze er zijn, en dat alles nog steeds via jou als eigenaar loopt.',
+        'We beginnen met een gesprek en kijken daarna hoe het werk echt door je organisatie loopt, van het eerste klantcontact tot de laatste factuur. We praten met de mensen die het werk doen, volgen de informatie van bureau naar bureau en van systeem naar systeem, en meten waar het blijft hangen. Je krijgt een helder beeld van de knelpunten, wat elk knelpunt je kost aan tijd en geld, en welke stappen als eerste het meeste verschil maken.',
+        'We kijken naar de hele keten, niet alleen naar je software. Hoe aanvragen en offertes binnenkomen en worden opgevolgd. Hoe de planning werkt en wie wat beslist. Hoe informatie bij de mensen onderweg of op de werkvloer komt. Hoe uren, materiaal en kosten worden vastgelegd en gefactureerd. Welke systemen, spreadsheets en papieren formulieren je gebruikt, en waar die elkaar overlappen of tegenspreken. En welke cijfers je nodig hebt om te sturen, en hoe lang het duurt om die bij elkaar te krijgen.',
+        'Het gesprek en de analyse zijn de eerste stap. Daarna kies jij. Je kunt het plan zelf uitvoeren, of wij lossen de knelpunten voor je op met software, automatisering en koppelingen die passen bij hoe jouw bedrijf werkt. Na de oplevering blijven we betrokken op maandbasis: we houden alles draaiend, bouwen verder als je bedrijf groeit, en je hebt één vast aanspreekpunt dat je bedrijf kent. Zo hoef je niet elke keer opnieuw uit te leggen hoe het bij jou werkt.',
+        'Je gaat weg met een concreet plan, geen dik rapport. Per knelpunt zeggen we of een andere werkwijze genoeg is, of je huidige software het al kan, of dat er iets nieuws gebouwd moet worden, en wat dat oplevert. Ons advies is onafhankelijk. Is het antwoord geen nieuwe software, dan zeggen we dat. Jij beslist wat er daarna gebeurt. Zelf uitvoeren kan prima, en wil je dat wij het bouwen, dan kennen we je bedrijf al en kunnen we direct beginnen.',
+        'Ons advies is bedoeld voor eigenaren en directeuren van bedrijven met ongeveer tien tot honderd mensen, in sectoren als bouw, installatie, logistiek, groothandel en dienstverlening. Bedrijven die groeien, maar merken dat die groei vastloopt in de dagelijkse operatie. Meer werk, meer mensen, en toch elke week dezelfde problemen. Juist daar valt de meeste tijd en het meeste geld terug te winnen.',
+      ],
+    },
+    points: {
+      en: [
+        'A clear picture of where work gets stuck and what it costs you',
+        'Independent advice, also when the answer is not new software',
+        'Then solved for you, and kept running on a monthly basis',
+        'A concrete plan with priorities, so you know what to do first',
+      ],
+      nl: [
+        'Een helder beeld van waar het werk vastloopt en wat het je kost',
+        'Onafhankelijk advies, ook als het antwoord geen nieuwe software is',
+        'Daarna voor je opgelost, en op maandbasis draaiend gehouden',
+        'Een concreet plan met prioriteiten, zodat je weet wat je als eerste doet',
+      ],
+    },
+    closing: {
+      en: 'Less chasing, more flow. Starting with one conversation.',
+      nl: 'Minder najagen, meer doorstroming. Het begint met één gesprek.',
+    },
+  },
+];
+
 const faqList = [
   {
     question: {
@@ -446,7 +457,7 @@ export function getServices(locale) {
 
 export function getService(slug, locale) {
   return localizeService(
-    services.find(service => service.slug === slug),
+    [...services, ...landingPages].find(service => service.slug === slug),
     locale
   );
 }
