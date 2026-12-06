@@ -112,7 +112,7 @@ export async function action({ request, context }) {
       const detail = (await response.text()).slice(0, 300);
       console.error('Brevo send failed', response.status, detail);
       return json(
-        { errors: { server: `Versturen mislukt (Brevo ${response.status}): ${detail}` } },
+        { errors: { server: 'There was an error sending your email. Please try again later.' } },
         { status: 500 }
       );
     }
