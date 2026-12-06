@@ -98,3 +98,7 @@
   font-size: var(--fontSizeBodyS);
   color: var(--error);
 }
+
+.human {
+  min-height: 0;
+}

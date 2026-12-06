@@ -15,7 +15,7 @@ import { Form, useActionData, useNavigation } from '@remix-run/react';
 import { baseMeta } from '~/utils/meta';
 import styles from './contact.module.css';
 import { json } from '@remix-run/cloudflare';
-import { checkLead } from '~/utils/lead-filter';
+import { checkHuman, checkLead } from '~/utils/lead-filter';
 
 export const meta = () => {
   return baseMeta({
@@ -63,7 +63,16 @@ export async function action({ request, context }) {
       console.log('Contact form dropped:', verdict.reason);
       return json({ success: true });
     }
-    if (verdict.errors) return json({ errors: verdict.errors }, { status: 400 });
+    const human = await checkHuman(
+      get('cf-turnstile-response'),
+      context.cloudflare.env.TURNSTILE_SECRET,
+      request.headers.get('CF-Connecting-IP')
+    );
+    if (!human || verdict.errors) {
+      const errors = { ...(verdict.errors || {}) };
+      if (!human) errors.human = 'De controle of je een mens bent is niet gelukt. Probeer het opnieuw.';
+      return json({ errors }, { status: 400 });
+    }
 
     const { firstName, lastName, email, company, size, role, phone, message } = fields;
     const fullName = `${firstName} ${lastName}`.trim();

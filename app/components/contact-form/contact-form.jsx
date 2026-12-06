@@ -2,8 +2,71 @@ import { Input } from '~/components/input';
 import { useFormInput } from '~/hooks';
 import { useUi } from '~/i18n';
 import { useSearchParams } from '@remix-run/react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import styles from './contact-form.module.css';
+
+// Cloudflare Turnstile: an invisible human check. The site key is public; the
+// secret lives only as TURNSTILE_SECRET on the Cloudflare Pages project.
+const TURNSTILE_SITE_KEY = '0x4AAAAAAGjPo63hnppm4nJf';
+const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+
+let turnstileScript;
+function loadTurnstile() {
+  if (typeof window === 'undefined') return Promise.resolve(null);
+  if (window.turnstile) return Promise.resolve(window.turnstile);
+  if (!turnstileScript) {
+    turnstileScript = new Promise(resolve => {
+      const script = document.createElement('script');
+      script.src = TURNSTILE_SRC;
+      script.async = true;
+      script.onload = () => resolve(window.turnstile);
+      script.onerror = () => resolve(null);
+      document.head.appendChild(script);
+    });
+  }
+  return turnstileScript;
+}
+
+const HumanCheck = ({ error, className, resetKey }) => {
+  const ref = useRef();
+  const widget = useRef();
+  useEffect(() => {
+    let cancelled = false;
+    loadTurnstile().then(turnstile => {
+      if (cancelled || !turnstile || !ref.current) return;
+      widget.current = turnstile.render(ref.current, {
+        sitekey: TURNSTILE_SITE_KEY,
+        theme: 'auto',
+        appearance: 'interaction-only',
+      });
+    });
+    return () => {
+      cancelled = true;
+      if (widget.current !== undefined && window.turnstile) {
+        window.turnstile.remove(widget.current);
+      }
+      widget.current = undefined;
+    };
+  }, []);
+
+  // A token works once. After the server answers with errors, get a fresh one
+  // so the corrected form can be sent again.
+  useEffect(() => {
+    if (resetKey && widget.current !== undefined && window.turnstile) {
+      window.turnstile.reset(widget.current);
+    }
+  }, [resetKey]);
+  return (
+    <div className={className}>
+      <div ref={ref} />
+      {error && (
+        <p className={styles.fieldError} role="alert">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+};
 
 export const SERVICE_OPTIONS = [
   'Business advice',
@@ -172,6 +235,8 @@ export const ContactFields = ({ errors }) => {
         maxLength={4096}
         {...message}
       />
+
+      <HumanCheck error={errors?.human} resetKey={errors} className={styles.human} />
     </div>
   );
 };
