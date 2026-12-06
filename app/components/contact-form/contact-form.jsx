@@ -7,7 +7,7 @@ import styles from './contact-form.module.css';
 
 // Cloudflare Turnstile: an invisible human check. The site key is public; the
 // secret lives only as TURNSTILE_SECRET on the Cloudflare Pages project.
-const TURNSTILE_SITE_KEY = '0x4AAAAAAGjP063hnppm4nJf';
+const TURNSTILE_SITE_KEY = '0x4AAAAAAGjPo63hnppm4nJf';
 const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
 let turnstileScript;
