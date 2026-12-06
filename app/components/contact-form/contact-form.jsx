@@ -1,9 +1,11 @@
 import { Input } from '~/components/input';
 import { useFormInput } from '~/hooks';
 import { useUi } from '~/i18n';
+import { useSearchParams } from '@remix-run/react';
 import styles from './contact-form.module.css';
 
 export const SERVICE_OPTIONS = [
+  'Business advice',
   'AI',
   'App development',
   'Webbots',
@@ -17,8 +19,13 @@ export const ContactFields = ({ errors }) => {
   const firstName = useFormInput('');
   const lastName = useFormInput('');
   const email = useFormInput('');
+  const phone = useFormInput('');
   const message = useFormInput('');
   const t = useUi().contactPage.form;
+  // The booking buttons on the advice page link to /contact?dienst=advies, so
+  // the advice option arrives already ticked.
+  const [searchParams] = useSearchParams();
+  const wantsAdvice = searchParams.get('dienst') === 'advies';
 
   return (
     <div className={styles.fields}>
@@ -64,6 +71,16 @@ export const ContactFields = ({ errors }) => {
         {...email}
       />
 
+      <Input
+        className={styles.field}
+        type="tel"
+        label={t.phone}
+        name="phone"
+        autoComplete="tel"
+        maxLength={40}
+        {...phone}
+      />
+
       <fieldset className={styles.services}>
         <legend className={styles.servicesLegend}>{t.servicesLegend}</legend>
         <div className={styles.serviceOptions}>
@@ -73,6 +90,7 @@ export const ContactFields = ({ errors }) => {
                 type="checkbox"
                 name="services"
                 value={option}
+                defaultChecked={wantsAdvice && option === t.adviceOption}
                 className={styles.serviceCheckbox}
               />
               <span>{option}</span>
