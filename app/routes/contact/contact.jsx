@@ -32,7 +32,10 @@ const FROM_EMAIL = 'info@gbict.nl';  // Hardcoded FROM_EMAIL address
 export async function action({ request, context }) {
   // Never inline this key: the repository is public. It lives as an encrypted
   // secret on the Cloudflare Pages project and is read at request time.
-  const brevoApiKey = context.cloudflare.env.BREVO_API_KEY;
+  // BREVO_WEBSITE_KEY is a separate key just for this form, so the main Brevo
+  // key never has to change. The old variable stays as a fallback.
+  const env = context.cloudflare.env;
+  const brevoApiKey = env.BREVO_WEBSITE_KEY || env.BREVO_API_KEY;
   const fromEmail = FROM_EMAIL;
 
   if (!brevoApiKey || !fromEmail) {
