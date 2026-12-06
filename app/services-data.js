@@ -4,6 +4,48 @@
 
 const services = [
   {
+    slug: 'business-advisory',
+    title: { en: 'Business advice & process flow', nl: 'Bedrijfsadvies & doorstroming' },
+    statement: {
+      en: 'We find where work gets stuck in your business, and make it flow again.',
+      nl: 'We vinden waar het werk in je bedrijf vastloopt, en zorgen dat het weer doorstroomt.',
+    },
+    summary: {
+      en: 'Independent advice on your processes and systems. We map how work moves through your organisation, show where time and money leak away, and give you a clear plan to fix it.',
+      nl: 'Onafhankelijk advies over je processen en systemen. We brengen in kaart hoe het werk door je organisatie loopt, laten zien waar tijd en geld weglekken, en geven je een helder plan om het op te lossen.',
+    },
+    body: {
+      en: [
+        'In most growing businesses the work does not get stuck on one big problem, but on a dozen small ones. Information is typed in twice, a job waits because someone is on holiday, planning lives in one person’s head, and every department uses its own list. Nobody chose it that way, it simply grew. The result is that your people spend their days chasing, checking and calling, instead of doing the work they were hired for.',
+        'We start with a conversation and then look at how the work really moves through your organisation, from the first customer contact to the invoice. We talk to the people who do the work, follow the information from desk to desk and system to system, and measure where it slows down. You get a clear picture of the bottlenecks, what each one costs you in time and money, and which steps make the biggest difference first.',
+        'You leave with a concrete plan, not a thick report. For each bottleneck we tell you whether a change in the way of working is enough, whether your current software can do it, or whether something new is worth building, and what that returns. You decide what happens next. Implementing it yourself is fine, and if you want us to build it, we know your business already and can start straight away.',
+      ],
+      nl: [
+        'In de meeste groeiende bedrijven loopt het werk niet vast op één groot probleem, maar op een stuk of tien kleine. Gegevens worden twee keer ingetypt, een klus wacht omdat iemand op vakantie is, de planning zit in het hoofd van één persoon, en elke afdeling werkt met een eigen lijstje. Niemand heeft daarvoor gekozen, het is zo gegroeid. Het gevolg is dat je mensen hun dag kwijt zijn aan najagen, controleren en bellen, in plaats van aan het werk waarvoor ze er zijn.',
+        'We beginnen met een gesprek en kijken daarna hoe het werk echt door je organisatie loopt, van het eerste klantcontact tot de factuur. We praten met de mensen die het werk doen, volgen de informatie van bureau naar bureau en van systeem naar systeem, en meten waar het blijft hangen. Je krijgt een helder beeld van de knelpunten, wat elk knelpunt je kost aan tijd en geld, en welke stappen als eerste het meeste verschil maken.',
+        'Je gaat weg met een concreet plan, geen dik rapport. Per knelpunt zeggen we of een andere werkwijze genoeg is, of je huidige software het kan, of dat er iets nieuws gebouwd moet worden, en wat dat oplevert. Jij beslist wat er daarna gebeurt. Zelf uitvoeren kan prima, en wil je dat wij het bouwen, dan kennen we je bedrijf al en kunnen we direct beginnen.',
+      ],
+    },
+    points: {
+      en: [
+        'A clear picture of where work gets stuck and what it costs you',
+        'Advice that fits your business, also when the answer is not new software',
+        'A concrete plan with priorities, so you know what to do first',
+        'It starts with a conversation, with no obligation',
+      ],
+      nl: [
+        'Een helder beeld van waar het werk vastloopt en wat het je kost',
+        'Advies dat past bij je bedrijf, ook als het antwoord geen nieuwe software is',
+        'Een concreet plan met prioriteiten, zodat je weet wat je als eerste doet',
+        'Het begint met een gesprek, vrijblijvend',
+      ],
+    },
+    closing: {
+      en: 'Less chasing, more flow. Starting with one conversation.',
+      nl: 'Minder najagen, meer doorstroming. Het begint met één gesprek.',
+    },
+  },
+  {
     slug: 'custom-software',
     title: { en: 'Custom software & applications', nl: 'Software op maat & applicaties' },
     statement: {

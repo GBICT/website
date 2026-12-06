@@ -41,7 +41,9 @@ const dict = {
         email: 'Email',
         servicesLegend: 'What can we help you with?',
         message: 'Message (optional)',
-        services: ['AI', 'App development', 'Webbots', 'Business automation'],
+        services: ['Business advice', 'AI', 'App development', 'Webbots', 'Business automation'],
+        adviceOption: 'Business advice',
+        phone: 'Phone (optional)',
       },
     },
     cookie: {
@@ -129,7 +131,9 @@ const dict = {
         email: 'E-mailadres',
         servicesLegend: 'Waarmee kunnen we je helpen?',
         message: 'Bericht (optioneel)',
-        services: ['AI', 'App-ontwikkeling', 'Webbots', 'Bedrijfsautomatisering'],
+        services: ['Bedrijfsadvies', 'AI', 'App-ontwikkeling', 'Webbots', 'Bedrijfsautomatisering'],
+        adviceOption: 'Bedrijfsadvies',
+        phone: 'Telefoonnummer (optioneel)',
       },
     },
     cookie: {
