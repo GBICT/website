@@ -104,7 +104,15 @@ export async function checkHuman(token, secret, ip) {
       body,
     });
     const data = await res.json();
-    return data.success === true;
+    if (data.success === true) return true;
+    const codes = data['error-codes'] || [];
+    // A wrong or missing secret is our own setup mistake, not a bot: never
+    // let that block real enquiries. Log it so it gets noticed and fixed.
+    if (codes.some(code => code.includes('secret'))) {
+      console.error('Turnstile secret misconfigured:', codes.join(', '));
+      return true;
+    }
+    return false;
   } catch {
     return true; // Turnstile itself down: do not lose real enquiries
   }
