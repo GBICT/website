@@ -46,6 +46,7 @@ export async function action({ request, context }) {
     const firstName = String(formData.get('firstName') || '').trim();
     const lastName = String(formData.get('lastName') || '').trim();
     const email = String(formData.get('email') || '').trim();
+    const phone = String(formData.get('phone') || '').trim().slice(0, 40);
     const services = formData.getAll('services').map(String);
     const message = String(formData.get('message') || '').trim();
     const errors = {};
@@ -67,10 +68,13 @@ export async function action({ request, context }) {
       sender: { email: fromEmail, name: 'GBICT-website' },
       to: [{ email: 'info@gbict.nl' }],
       replyTo: { email },
-      subject: `New enquiry from ${fullName}`,
+      subject: services.some(s => s === 'Bedrijfsadvies' || s === 'Business advice')
+        ? `Adviesgesprek aangevraagd door ${fullName}`
+        : `New enquiry from ${fullName}`,
       textContent:
         `Name: ${fullName}\n` +
         `Email: ${email}\n` +
+        `Phone: ${phone || '—'}\n` +
         `Services: ${services.length ? services.join(', ') : '—'}\n\n` +
         `${message || '(no message)'}`,
     };
