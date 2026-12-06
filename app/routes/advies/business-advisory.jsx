@@ -7,10 +7,10 @@ import { Section } from '~/components/section';
 import { Text } from '~/components/text';
 import { TypeStream } from '~/components/type-stream/type-stream';
 import { baseMeta } from '~/utils/meta';
-import { getService, getAdjacentServices } from '~/services-data';
+import { getService } from '~/services-data';
 import { useInViewport } from '~/hooks';
 import { useHydrated } from '~/hooks/useHydrated';
-import { useLocale, useUi } from '~/i18n';
+import { useLocale } from '~/i18n';
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import styles from './business-advisory.module.css';
 
@@ -26,8 +26,9 @@ const metaService = getService(SLUG);
 
 const copy = {
   en: {
+    eyebrow: 'Free introductory call',
     scrollCue: 'Follow the line',
-    k: { problem: 'The problem', look: 'How we look', result: 'What you get', after: 'After the advice' },
+    k: { problem: 'The problem', look: 'How we look', scope: 'What we look at', result: 'What you get', forms: 'Then you choose', after: 'After the advice', who: 'Who it is for' },
     phrases: [
       'Where work waits for someone',
       'What gets typed in twice',
@@ -41,8 +42,9 @@ const copy = {
     ctaButton: 'Book a conversation',
   },
   nl: {
+    eyebrow: 'Vrijblijvend kennismaken',
     scrollCue: 'Volg de lijn',
-    k: { problem: 'Het probleem', look: 'Hoe we kijken', result: 'Wat je krijgt', after: 'Na het advies' },
+    k: { problem: 'Het probleem', look: 'Hoe we kijken', scope: 'Wat we bekijken', result: 'Wat je krijgt', forms: 'Daarna kies jij', after: 'Na het advies', who: 'Voor wie' },
     phrases: [
       'Waar het werk op iemand wacht',
       'Wat twee keer wordt ingetypt',
@@ -63,7 +65,6 @@ export const meta = () => {
   return baseMeta({
     title: metaService.title,
     description: metaService.summary,
-    service: SLUG,
   });
 };
 
@@ -90,10 +91,8 @@ export const BusinessAdvisory = () => {
   const trackRef = useRef();
   const [progress, setProgress] = useState(0);
   const locale = useLocale();
-  const ui = useUi();
   const c = copy[locale];
   const service = getService(SLUG, locale);
-  const { prev, next } = getAdjacentServices(SLUG, locale);
 
   useEffect(() => {
     const el = trackRef.current;
@@ -133,7 +132,7 @@ export const BusinessAdvisory = () => {
         <div className={styles.heroFade} aria-hidden />
         <div className={styles.heroInner}>
           <Text className={styles.eyebrow} size="s" as="p">
-            {ui.common.servicesEyebrow}
+            {c.eyebrow}
           </Text>
           <Heading id="svc-title" level={1} as="h1" className={styles.heroTitle}>
             <DecoderText text={service.title} delay={300} />
@@ -171,6 +170,12 @@ export const BusinessAdvisory = () => {
             <TypeStream phrases={c.phrases} className={styles.typeStream} />
           </Step>
 
+          <Step kicker={c.k.scope}>
+            <Text size="l" as="p" className={styles.stepText}>
+              {service.body[2]}
+            </Text>
+          </Step>
+
           <Step kicker={c.k.result}>
             <span className={styles.statNum}>
               <CountUp to={1} />
@@ -181,9 +186,21 @@ export const BusinessAdvisory = () => {
             </Text>
           </Step>
 
+          <Step kicker={c.k.forms}>
+            <Text size="l" as="p" className={styles.stepText}>
+              {service.body[3]}
+            </Text>
+          </Step>
+
           <Step kicker={c.k.after}>
             <Text size="l" as="p" className={styles.stepText}>
-              {service.body[2]}
+              {service.body[4]}
+            </Text>
+          </Step>
+
+          <Step kicker={c.k.who}>
+            <Text size="l" as="p" className={styles.stepText}>
+              {service.body[5]}
             </Text>
           </Step>
         </div>
@@ -200,27 +217,6 @@ export const BusinessAdvisory = () => {
           <Link href="/contact?dienst=advies" className={styles.ctaButton}>
             {c.ctaButton}
           </Link>
-          <nav className={styles.pager} aria-label="More services">
-            {prev ? (
-              <Link href={`/services/${prev.slug}`} className={styles.pagerLink}>
-                <span className={styles.pagerDir}>{ui.common.previous}</span>
-                <span className={styles.pagerTitle}>{prev.title}</span>
-              </Link>
-            ) : (
-              <span />
-            )}
-            {next ? (
-              <Link
-                href={`/services/${next.slug}`}
-                className={`${styles.pagerLink} ${styles.pagerNext}`}
-              >
-                <span className={styles.pagerDir}>{ui.common.next}</span>
-                <span className={styles.pagerTitle}>{next.title}</span>
-              </Link>
-            ) : (
-              <span />
-            )}
-          </nav>
         </div>
       </Section>
       <Footer />

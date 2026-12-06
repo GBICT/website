@@ -92,3 +92,9 @@
   overflow: hidden;
   white-space: nowrap;
 }
+
+.fieldError {
+  margin: var(--spaceS) 0 0;
+  font-size: var(--fontSizeBodyS);
+  color: var(--error);
+}

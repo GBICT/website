@@ -15,6 +15,7 @@ import { Form, useActionData, useNavigation } from '@remix-run/react';
 import { baseMeta } from '~/utils/meta';
 import styles from './contact.module.css';
 import { json } from '@remix-run/cloudflare';
+import { checkLead } from '~/utils/lead-filter';
 
 export const meta = () => {
   return baseMeta({
@@ -25,7 +26,6 @@ export const meta = () => {
 };
 
 const MAX_EMAIL_LENGTH = 512;
-const EMAIL_PATTERN = /(.+)@(.+){2,}\.(.+){2,}/;
 
 const FROM_EMAIL = 'info@gbict.nl';  // Hardcoded FROM_EMAIL address
 
@@ -42,36 +42,44 @@ export async function action({ request, context }) {
 
   try {
     const formData = await request.formData();
-    const isBot = String(formData.get('name'));
-    const firstName = String(formData.get('firstName') || '').trim();
-    const lastName = String(formData.get('lastName') || '').trim();
-    const email = String(formData.get('email') || '').trim();
-    const phone = String(formData.get('phone') || '').trim().slice(0, 40);
-    const services = formData.getAll('services').map(String);
-    const message = String(formData.get('message') || '').trim();
-    const errors = {};
+    const get = key => String(formData.get(key) || '').trim();
+    const fields = {
+      honeypot: get('name'),
+      startedAt: get('startedAt'),
+      firstName: get('firstName').slice(0, 100),
+      lastName: get('lastName').slice(0, 100),
+      email: get('email').slice(0, MAX_EMAIL_LENGTH),
+      company: get('company').slice(0, 150),
+      size: get('size').slice(0, 40),
+      role: get('role').slice(0, 40),
+      phone: get('phone').slice(0, 40),
+      message: get('message').slice(0, 4096),
+    };
+    const services = formData.getAll('services').map(String).slice(0, 10);
 
-    if (isBot) return json({ success: true });
-
-    if (!firstName) errors.firstName = 'Please enter your first name.';
-    if (!lastName) errors.lastName = 'Please enter your last name.';
-    if (!email || !EMAIL_PATTERN.test(email)) {
-      errors.email = 'Please enter a valid email address.';
+    const verdict = await checkLead(fields);
+    if (verdict.spam) {
+      // Looks like a success to the sender, nothing reaches the inbox.
+      console.log('Contact form dropped:', verdict.reason);
+      return json({ success: true });
     }
+    if (verdict.errors) return json({ errors: verdict.errors }, { status: 400 });
 
-    if (Object.keys(errors).length > 0) {
-      return json({ errors }, { status: 400 });
-    }
-
+    const { firstName, lastName, email, company, size, role, phone, message } = fields;
     const fullName = `${firstName} ${lastName}`.trim();
     const emailPayload = {
       sender: { email: fromEmail, name: 'GBICT-website' },
       to: [{ email: 'info@gbict.nl' }],
       replyTo: { email },
-      subject: services.some(s => s === 'Bedrijfsadvies' || s === 'Business advice')
-        ? `Adviesgesprek aangevraagd door ${fullName}`
-        : `New enquiry from ${fullName}`,
+      subject: `${
+        services.some(s => s === 'Bedrijfsadvies' || s === 'Business advice')
+          ? 'Adviesgesprek'
+          : 'Aanvraag'
+      }: ${company} (${size}, ${role})`,
       textContent:
+        `Bedrijf: ${company}\n` +
+        `Medewerkers: ${size}\n` +
+        `Rol: ${role}\n` +
         `Name: ${fullName}\n` +
         `Email: ${email}\n` +
         `Phone: ${phone || '—'}\n` +
