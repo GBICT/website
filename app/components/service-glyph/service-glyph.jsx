@@ -5,6 +5,15 @@ import styles from './service-glyph.module.css';
 // animated with CSS on mount. Deliberately not stock imagery or icons — each is a
 // small conceptual diagram of what the service does.
 const glyphs = {
+  'business-advisory': (
+    <>
+      <path className={styles.draw} d="M18 84h22l10-14h20l10 14h22" />
+      <circle className={`${styles.node} ${styles.pulse}`} cx="50" cy="70" r="3.4" />
+      <circle className={`${styles.node} ${styles.pulse2}`} cx="70" cy="70" r="3.4" />
+      <circle className={styles.draw} cx="60" cy="44" r="16" />
+      <line className={styles.draw} x1="71" y1="55" x2="80" y2="64" />
+    </>
+  ),
   'custom-software': (
     <>
       <rect className={styles.draw} x="18" y="26" width="84" height="68" rx="8" />
