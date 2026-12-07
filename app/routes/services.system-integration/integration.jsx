@@ -1,3 +1,5 @@
+import { ServiceFaq } from '~/components/service-faq/service-faq';
+import { faqSchema, getSeo } from '~/seo-data';
 import { DecoderText } from '~/components/decoder-text';
 import { Footer } from '~/components/footer';
 import { Heading } from '~/components/heading';
@@ -20,7 +22,7 @@ const DisplacementSphere = lazy(() =>
   }))
 );
 
-const metaService = getService(SLUG);
+const metaSeo = getSeo(SLUG);
 const revealOptions = { rootMargin: '0px 0px -12% 0px' };
 
 const syncOrder = { id: '4823', name: 'Nord & Co', amount: '€1,240' };
@@ -85,8 +87,9 @@ const copy = {
 
 export const meta = () => {
   return baseMeta({
-    title: metaService.title,
-    description: metaService.summary,
+    title: metaSeo.title,
+    description: metaSeo.description,
+    schema: faqSchema(metaSeo.faqs),
     service: SLUG,
   });
 };
@@ -277,6 +280,8 @@ export const Integration = () => {
           </div>
         </Reveal>
       </Section>
+
+      <ServiceFaq faqs={getSeo(SLUG, locale).faqs} />
 
       <Section as="section" className={styles.cta}>
         <Reveal className={styles.ctaInner}>
