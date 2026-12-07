@@ -8,6 +8,7 @@ export async function loader() {
     { path: '' },
     { path: '/services' },
     ...getServices().map(service => ({ path: `/services/${service.slug}` })),
+    { path: '/advies' },
     { path: '/articles' },
     ...posts.map(post => ({ path: `/articles/${post.slug}`, lastmod: post.frontmatter.date })),
     { path: '/contact' },
