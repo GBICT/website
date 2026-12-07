@@ -1,0 +1,119 @@
+/* Same look as the FAQ on /services. */
+/* --- FAQ --- */
+.faq {
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  padding-top: var(--space5XL);
+  padding-bottom: var(--space5XL);
+  padding-right: var(--spaceOuter);
+  padding-left: var(--spaceOuter);
+
+  @media (--mediaTablet) {
+    padding-right: 80px;
+    padding-left: 160px;
+  }
+
+  @media (--mediaMobile) {
+    padding-right: var(--spaceOuter);
+    padding-left: var(--spaceOuter);
+  }
+
+  @media (--mediaMobile), (--mediaMobileLS) {
+    padding-top: var(--space4XL);
+    padding-bottom: var(--space4XL);
+  }
+}
+
+.faqInner {
+  width: 100%;
+  max-width: var(--maxWidthL);
+  display: grid;
+  grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
+  gap: var(--space4XL);
+  align-items: start;
+
+  @media (--mediaTablet) {
+    grid-template-columns: 1fr;
+    gap: var(--space2XL);
+  }
+}
+
+.faqHead {
+  position: sticky;
+  top: 120px;
+
+  @media (--mediaTablet) {
+    position: static;
+    top: auto;
+  }
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+}
+
+.faqItem {
+  border-top: 1px solid color-mix(in lab, var(--text) 14%, transparent);
+}
+
+.faqItem:last-child {
+  border-bottom: 1px solid color-mix(in lab, var(--text) 14%, transparent);
+}
+
+.faqQuestion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spaceL);
+  padding: var(--spaceL) 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: var(--fontSizeBodyL);
+  font-weight: var(--fontWeightMedium);
+  color: var(--textTitle);
+  transition: color var(--durationM) ease;
+}
+
+.faqQuestion::-webkit-details-marker {
+  display: none;
+}
+
+.faqQuestion:hover {
+  color: var(--accentText);
+}
+
+.faqIcon {
+  flex-shrink: 0;
+  color: var(--accentText);
+  transition: transform var(--durationM) var(--bezierFastoutSlowin);
+}
+
+.faqItem[open] .faqIcon {
+  transform: rotate(135deg);
+}
+
+.faqAnswer {
+  padding-bottom: var(--spaceL);
+  max-width: 62ch;
+  color: var(--textBody);
+}
+
+.label {
+  margin-bottom: var(--spaceM);
+  font-family: var(--monoFontStack);
+  font-size: var(--fontSizeBodyS);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accentText);
+}
+
+
+/* The question is an h3 for structure, but looks exactly like the /services FAQ. */
+.faqQuestionText {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  letter-spacing: inherit;
+}
