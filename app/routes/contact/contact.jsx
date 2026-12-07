@@ -19,9 +19,9 @@ import { checkHuman, checkLead } from '~/utils/lead-filter';
 
 export const meta = () => {
   return baseMeta({
-    title: 'Contact',
+    title: 'Contact: bespreek je project of proces',
     description:
-      'Stuur ons een bericht als je een project wilt bespreken of gewoon even hallo wilt zeggen.',
+      'Neem contact op met GBICT in Almere over software op maat, procesautomatisering, koppelingen of AI. Vertel wat je wilt verbeteren en we nemen contact met je op.',
   });
 };
 
