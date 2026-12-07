@@ -13,7 +13,7 @@ export const organizationSchema = {
   image: defaultOgImage,
   email: 'info@gbict.nl',
   description:
-    'GBICT uit Almere bouwt software op maat, bedrijfssystemen, automatisering en AI.',
+    'GBICT uit Almere maakt software op maat, CRM en bedrijfssystemen, koppelingen, procesautomatisering en AI voor het mkb.',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'W. Dreesweg 16',
