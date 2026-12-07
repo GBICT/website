@@ -1,3 +1,5 @@
+import { ServiceFaq } from '~/components/service-faq/service-faq';
+import { faqSchema, getSeo } from '~/seo-data';
 import { CountUp } from '~/components/count-up/count-up';
 import { DecoderText } from '~/components/decoder-text';
 import { Footer } from '~/components/footer';
@@ -22,7 +24,7 @@ const DisplacementSphere = lazy(() =>
   }))
 );
 
-const metaService = getService(SLUG);
+const metaSeo = getSeo(SLUG);
 
 const copy = {
   en: {
@@ -59,8 +61,9 @@ const nodeOptions = { rootMargin: '-45% 0px -45% 0px' };
 
 export const meta = () => {
   return baseMeta({
-    title: metaService.title,
-    description: metaService.summary,
+    title: metaSeo.title,
+    description: metaSeo.description,
+    schema: faqSchema(metaSeo.faqs),
     service: SLUG,
   });
 };
@@ -181,6 +184,8 @@ export const BusinessAutomation = () => {
           </Step>
         </div>
       </div>
+
+      <ServiceFaq faqs={getSeo(SLUG, locale).faqs} />
 
       <Section as="section" className={styles.cta}>
         <div className={styles.ctaInner}>

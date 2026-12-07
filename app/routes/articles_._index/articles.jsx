@@ -12,6 +12,7 @@ import { Link as RouterLink, useLoaderData } from '@remix-run/react';
 import { useState, useEffect } from 'react';
 import { formatDate } from '~/utils/date';
 import { classes, cssProps } from '~/utils/style';
+import { useLocale } from '~/i18n';
 import styles from './articles.module.css';
 
 function ArticlesPost({ slug, frontmatter, timecode, index }) {
@@ -135,6 +136,7 @@ function SkeletonPost({ index }) {
 
 export function Articles() {
   const { posts, featured } = useLoaderData();
+  const locale = useLocale();
   const { width } = useWindowSize();
   const singleColumnWidth = 1190;
   const isSingleColumn = width <= singleColumnWidth;
@@ -142,7 +144,7 @@ export function Articles() {
   const postsHeader = (
     <header className={styles.header}>
       <Heading className={styles.heading} level={5} as="h1">
-        <DecoderText text="Latest articles" />
+        <DecoderText text={locale === 'en' ? 'Latest articles' : 'Artikelen'} />
       </Heading>
       <Barcode className={styles.barcode} />
     </header>

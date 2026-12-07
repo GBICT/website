@@ -11,9 +11,9 @@ import styles from './home.module.css';
 
 export const meta = () => {
   return baseMeta({
-    title: 'Software op maat, automatisering en AI',
+    title: 'Software op maat en procesautomatisering',
     description:
-      'GBICT uit Almere bouwt software op maat, bedrijfssystemen, automatisering en AI rond hoe jouw organisatie echt werkt. Je ziet eerst een werkend prototype.',
+      'GBICT uit Almere maakt software op maat en automatiseert bedrijfsprocessen voor het mkb, rond hoe jouw bedrijf echt werkt. Eerst een werkend prototype, dan bouwen.',
   });
 };
 

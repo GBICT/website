@@ -14,7 +14,7 @@ export function meta() {
   return baseMeta({
     title: 'Artikelen',
     description:
-      'Wie GBICT is, hoe we werken en de producten die we zelf bouwen.',
+      'Artikelen van GBICT over software op maat, bedrijfsprocessen automatiseren, koppelingen en AI, en over de producten die we zelf bouwen.',
   });
 }
 

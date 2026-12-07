@@ -46,9 +46,9 @@ const copy = {
 
 export const meta = () => {
   return baseMeta({
-    title: 'Diensten',
+    title: 'Diensten: software op maat, automatisering en AI',
     description:
-      'Software op maat, automatisering, CRM, koppelingen en AI, gebouwd rond hoe jouw organisatie werkt. Van analyse tot oplevering.',
+      'Software op maat, procesautomatisering, CRM, koppelingen en AI voor het mkb, gebouwd rond hoe jouw bedrijf werkt. Van procesanalyse en prototype tot oplevering.',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',

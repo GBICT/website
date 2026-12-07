@@ -1,3 +1,5 @@
+import { ServiceFaq } from '~/components/service-faq/service-faq';
+import { faqSchema, getSeo } from '~/seo-data';
 import backgroundSprLarge from '~/assets/spr-background-large.jpg';
 import backgroundSprPlaceholder from '~/assets/spr-background-placeholder.jpg';
 import backgroundSpr from '~/assets/spr-background.jpg';
@@ -96,14 +98,21 @@ const copy = {
 };
 
 export const meta = () => {
-  return baseMeta({ title: copy.nl.title, description: copy.nl.description, service: 'ux-ui-web-design' });
+  const metaSeo = getSeo('ux-ui-web-design');
+  return baseMeta({
+    title: metaSeo.title,
+    description: metaSeo.description,
+    service: 'ux-ui-web-design',
+    schema: faqSchema(metaSeo.faqs),
+  });
 };
 
 export const UxUiWebDesign = () => {
   const { theme, toggleTheme } = useTheme();
   const isDark = theme === 'dark';
   const themes = ['dark', 'light'];
-  const c = copy[useLocale()];
+  const locale = useLocale();
+  const c = copy[locale];
   const ui = useUi();
 
   const handleThemeChange = index => {
@@ -248,6 +257,7 @@ export const UxUiWebDesign = () => {
           </ProjectSectionContent>
         </ProjectSection>
       </ProjectContainer>
+      <ServiceFaq faqs={getSeo('ux-ui-web-design', locale).faqs} />
       <Footer />
     </>
   );

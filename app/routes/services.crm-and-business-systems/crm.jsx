@@ -1,3 +1,5 @@
+import { ServiceFaq } from '~/components/service-faq/service-faq';
+import { faqSchema, getSeo } from '~/seo-data';
 import { CountUp } from '~/components/count-up/count-up';
 import { DecoderText } from '~/components/decoder-text';
 import { Footer } from '~/components/footer';
@@ -22,7 +24,7 @@ const DisplacementSphere = lazy(() =>
   }))
 );
 
-const metaService = getService(SLUG);
+const metaSeo = getSeo(SLUG);
 const revealOptions = { rootMargin: '0px 0px -12% 0px' };
 
 const copy = {
@@ -186,8 +188,9 @@ const copy = {
 
 export const meta = () => {
   return baseMeta({
-    title: metaService.title,
-    description: metaService.summary,
+    title: metaSeo.title,
+    description: metaSeo.description,
+    schema: faqSchema(metaSeo.faqs),
     service: SLUG,
   });
 };
@@ -520,6 +523,8 @@ export const Crm = () => {
           )}
         </Reveal>
       </Section>
+
+      <ServiceFaq faqs={getSeo(SLUG, locale).faqs} />
 
       <Section as="section" className={styles.cta}>
         <Reveal className={styles.ctaInner}>

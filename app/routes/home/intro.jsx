@@ -5,6 +5,7 @@ import { useTheme } from '~/components/theme-provider';
 import { tokens } from '~/components/theme-provider/theme';
 import { Transition } from '~/components/transition';
 import { VisuallyHidden } from '~/components/visually-hidden';
+import { useLocale } from '~/i18n';
 import { Link as RouterLink } from '@remix-run/react';
 import { useInterval, usePrevious, useScrollToHash } from '~/hooks';
 import { Suspense, lazy, useEffect, useState } from 'react';
@@ -19,6 +20,12 @@ const DisplacementSphere = lazy(() =>
 
 export function Intro({ id, sectionRef, scrollIndicatorHidden, ...rest }) {
   const { theme } = useTheme();
+  // Read by search engines and screen readers next to the visible name, so the
+  // page heading says what we do. Nothing changes visually.
+  const introH1 =
+    useLocale() === 'en'
+      ? ', custom software and process automation'
+      : ', software op maat en procesautomatisering';
   const { disciplines } = config;
   const [disciplineIndex, setDisciplineIndex] = useState(0);
   const prevTheme = usePrevious(theme);
@@ -71,6 +78,7 @@ export function Intro({ id, sectionRef, scrollIndicatorHidden, ...rest }) {
             <header className={styles.text}>
               <h1 className={styles.name} data-visible={visible} id={titleId}>
                 <DecoderText text={config.name} delay={500} />
+                <VisuallyHidden>{introH1}</VisuallyHidden>
               </h1>
               <Heading level={0} as="h2" className={styles.title}>
                 <VisuallyHidden className={styles.label}>
