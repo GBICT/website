@@ -1,4 +1,5 @@
 import { Heading } from '~/components/heading';
+import { isPhone, playOnce } from '~/utils/play-once';
 import { ScrollFill } from '~/components/scroll-fill';
 import { Link } from '~/components/link';
 import { Section } from '~/components/section';
@@ -207,6 +208,8 @@ export const StampScene = ({ variant = 'home' }) => {
       el.style.setProperty('--p', '1');
       return undefined;
     }
+
+    if (isPhone()) return playOnce(el, 1400);
 
     let frame = 0;
     const update = () => {
