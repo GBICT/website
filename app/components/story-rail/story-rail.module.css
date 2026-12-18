@@ -11,3 +11,16 @@
   font-size: clamp(1.15rem, 1.35vw, 1.35rem);
   line-height: 1.6;
 }
+
+/* On a phone a statement that fills the whole screen is too much. */
+@media (--mediaMobile) {
+  :global(body[data-story]) :global(main) p[data-story-text='big'] {
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+
+  :global(body[data-story]) :global(main) p[data-story-text='body'] {
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+}
