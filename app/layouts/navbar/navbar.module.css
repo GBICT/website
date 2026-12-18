@@ -42,8 +42,12 @@
       var(--background) 68%,
       transparent 100%
     );
+  }
 
-    @media (--mediaMobile), (--mediaMobileLS) {
+  /* Written as a rule of its own: Safari ignores a media query that is
+     nested inside a ::before rule, so on an iPhone the bar stayed hidden. */
+  @media (--mediaMobile), (--mediaMobileLS) {
+    .navbar::before {
       display: block;
     }
   }
