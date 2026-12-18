@@ -1,3 +1,4 @@
+import { ServiceBlocks } from '~/components/service-blocks';
 import { ServiceFaq } from '~/components/service-faq/service-faq';
 import { faqSchema, getSeo } from '~/seo-data';
 import { CountUp } from '~/components/count-up/count-up';
@@ -303,6 +304,8 @@ export const Rpa = () => {
           </div>
         </Reveal>
       </Section>
+
+      <ServiceBlocks slug={SLUG} />
 
       <ServiceFaq faqs={getSeo(SLUG, locale).faqs} />
 
