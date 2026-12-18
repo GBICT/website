@@ -24,42 +24,6 @@
     }
   }
 
-  /* On a phone the logo and the menu button stay on top of the page. This
-     gives them a bar of their own, so text never runs underneath them. */
-  .navbar::before {
-    content: '';
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: calc(var(--spaceOuter) + var(--space3XL));
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    background: linear-gradient(
-      to bottom,
-      var(--background) 0%,
-      color-mix(in lab, var(--background) 86%, transparent) 55%,
-      transparent 100%
-    );
-  }
-
-  /* At the top of a page there is nothing to cover, so no band over the
-     opening film. It comes in once you scroll. */
-  .navbar[data-scrolled='true']::before {
-    opacity: 1;
-  }
-
-  /* Written as a rule of its own: Safari ignores a media query that is
-     nested inside a ::before rule, so on an iPhone the bar stayed hidden. */
-  @media (--mediaMobile), (--mediaMobileLS) {
-    .navbar::before {
-      display: block;
-    }
-  }
-
   .logo {
     display: flex;
     position: relative;

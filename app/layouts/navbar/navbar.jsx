@@ -126,19 +126,6 @@ export const Navbar = () => {
     return '';
   };
 
-  // Marks the header once the page has moved, without a re-render.
-  useEffect(() => {
-    const el = headerRef.current;
-    if (!el) return undefined;
-    const mark = () => {
-      const scrolled = window.scrollY > 24 ? 'true' : 'false';
-      if (el.dataset.scrolled !== scrolled) el.dataset.scrolled = scrolled;
-    };
-    mark();
-    window.addEventListener('scroll', mark, { passive: true });
-    return () => window.removeEventListener('scroll', mark);
-  }, [location.pathname]);
-
   // Store the current hash to scroll to
   const handleNavItemClick = event => {
     const hash = event.currentTarget.href.split('#')[1];
