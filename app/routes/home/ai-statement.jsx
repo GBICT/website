@@ -52,9 +52,16 @@ export const AiStatement = () => {
             </Link>
           </div>
           <div className={styles.robot} aria-hidden>
-            {near && (
-              <video ref={video} src="/agent/agent-2.mp4" muted loop playsInline preload="auto" />
-            )}
+            {/* The still shows from the start, the film takes over once it is there. */}
+            <video
+              ref={video}
+              src={near ? '/agent/agent-2.mp4' : undefined}
+              poster="/agent/agent-2.jpg"
+              muted
+              loop
+              playsInline
+              preload="auto"
+            />
           </div>
         </div>
       </ThemeProvider>

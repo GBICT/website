@@ -118,6 +118,7 @@ const Journey = ({ c, services }) => {
           muted
           playsInline
           preload="metadata"
+          poster="/services/particles-hero.jpg"
         >
           <source src="/services/particles-hero.mp4" type="video/mp4" />
         </video>

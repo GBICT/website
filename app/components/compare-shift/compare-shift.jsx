@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import { isPhone, playOnce } from '~/utils/play-once';
 import styles from './compare-shift.module.css';
 
 // Before and after as pairs in one panel. While you scroll, each line on the
@@ -20,8 +19,6 @@ export const CompareShift = ({ compare, labels }) => {
       el.style.setProperty('--p', '1');
       return undefined;
     }
-
-    if (isPhone()) return playOnce(el, 2200);
 
     let frame = 0;
     const update = () => {

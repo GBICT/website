@@ -1,5 +1,5 @@
 /* A tall section with a sticky screen inside it. The height decides how much
-   scrolling each item gets. On a phone it becomes a plain list. */
+   scrolling each item gets. On a wide, low screen it becomes a plain list. */
 .wrap {
   position: relative;
   width: 100vw;
@@ -215,6 +215,83 @@
   }
 
   .panelText {
+    transition: none;
+  }
+}
+
+/* Phone, upright: the section stays on screen while you scroll and the items
+   come in one by one, from right to left. Scrolling picks the item, the row
+   slides to it in one movement of its own, so it never runs behind the finger. */
+@media (--mediaMobile) {
+  .wrap {
+    height: calc(100svh + var(--count) * 42svh);
+  }
+
+  .sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: calc(var(--spaceOuter) + var(--space3XL)) var(--spaceOuter) var(--spaceXL);
+  }
+
+  .lead {
+    margin-bottom: var(--spaceL);
+  }
+
+  .grid {
+    overflow: hidden;
+  }
+
+  .list {
+    --cardW: calc(100vw - var(--spaceOuter) * 2);
+
+    display: flex;
+    width: max-content;
+    gap: var(--spaceOuter);
+    counter-reset: item;
+    transform: translate3d(
+      calc(var(--step, 0) * (var(--cardW) + var(--spaceOuter)) * -1),
+      0,
+      0
+    );
+    transition: transform 0.7s var(--bezierFastoutSlowin);
+  }
+
+  .item {
+    flex: none;
+    width: var(--cardW);
+    padding: var(--spaceL) 0 0;
+    border-top-color: var(--accentText);
+    counter-increment: item;
+
+    &::before {
+      content: counter(item, decimal-leading-zero);
+      display: block;
+      margin-bottom: var(--spaceS);
+      font-family: var(--monoFontStack);
+      font-size: var(--fontSizeBodyXS);
+      color: var(--accentText);
+    }
+  }
+
+  .name {
+    font-size: 1.75rem;
+    line-height: 1.15;
+  }
+
+  .inlineText {
+    margin-top: var(--spaceM);
+    font-size: var(--fontSizeBodyM);
+    color: var(--textBody);
+  }
+}
+
+@media (--mediaMobile) and (--mediaReduceMotion) {
+  .list {
     transition: none;
   }
 }

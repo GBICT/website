@@ -10,7 +10,7 @@ import styles from './profile.module.css';
 const art = ['analyse', 'ontwerp', 'prijs', 'ontwikkeling', 'oplevering', 'continuiteit'];
 
 // How we work, as a row of painted cards. The section stays on screen while
-// you scroll and the row moves sideways. On a phone the steps stand below each other.
+// you scroll and the row moves sideways. On a phone the steps slide in one by one, from right to left.
 export const Profile = ({ id, visible, sectionRef }) => {
   const titleId = `${id}-title`;
   const s = useUi().home.steps;
@@ -28,12 +28,19 @@ export const Profile = ({ id, visible, sectionRef }) => {
     let frame = 0;
     const update = () => {
       frame = 0;
-      // On a phone the steps stand below each other, nothing follows the scroll.
-      if (isPhone()) return;
+      // A wide but low screen shows the steps below each other.
+      const narrow = window.matchMedia('(max-width: 696px)').matches;
+      if (!narrow && isPhone()) return;
       const rect = el.getBoundingClientRect();
       const span = rect.height - window.innerHeight;
       if (span <= 0) return;
       const p = Math.min(1, Math.max(0, -rect.top / span));
+      // On a phone the row does not follow the finger. Scrolling picks the
+      // step, and the row slides to it in one movement of its own.
+      if (narrow) {
+        setActive(Math.round(p * (total - 1)));
+        return;
+      }
       const shift = Math.max(0, track.scrollWidth - viewport.clientWidth);
       el.style.setProperty('--p', p.toFixed(4));
       el.style.setProperty('--shift', `${shift}px`);
@@ -59,7 +66,7 @@ export const Profile = ({ id, visible, sectionRef }) => {
       id={id}
       ref={sectionRef}
       aria-labelledby={titleId}
-      style={{ '--count': total }}
+      style={{ '--count': total, '--step': active }}
       data-visible={visible}
     >
       <div className={styles.sticky}>

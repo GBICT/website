@@ -8,7 +8,8 @@ const ROW = 60;
 const LINE_W = 220;
 
 // A list that stays on screen while you scroll. Each step of scrolling moves
-// to the next item, and a line runs from that item to its explanation.
+// to the next item, and a line runs from that item to its explanation. On a
+// phone the items slide in one by one, from right to left.
 export const JourneyScene = ({ id, label, title, lead, items }) => {
   const ref = useRef();
   const [active, setActive] = useState(0);
@@ -55,7 +56,7 @@ export const JourneyScene = ({ id, label, title, lead, items }) => {
     <section
       ref={ref}
       className={styles.wrap}
-      style={{ '--count': count, '--row': `${ROW}px` }}
+      style={{ '--count': count, '--row': `${ROW}px`, '--step': active }}
       aria-labelledby={id}
     >
       <div className={styles.sticky}>
