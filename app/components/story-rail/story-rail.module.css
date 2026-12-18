@@ -1,0 +1,13 @@
+/* The opening line of a part is a statement, not a paragraph. */
+:global(body[data-story]) :global(main) p[data-story-text='big'] {
+  max-width: 30em;
+  font-size: clamp(1.5rem, 2.25vw, 2.1rem);
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  color: var(--textTitle);
+}
+
+:global(body[data-story]) :global(main) p[data-story-text='body'] {
+  font-size: clamp(1.15rem, 1.35vw, 1.35rem);
+  line-height: 1.6;
+}

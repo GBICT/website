@@ -1,3 +1,4 @@
+import { ServiceBlocks } from '~/components/service-blocks';
 import { ServiceFaq } from '~/components/service-faq/service-faq';
 import { faqSchema, getSeo } from '~/seo-data';
 import { DecoderText } from '~/components/decoder-text';
@@ -280,6 +281,8 @@ export const Integration = () => {
           </div>
         </Reveal>
       </Section>
+
+      <ServiceBlocks slug={SLUG} />
 
       <ServiceFaq faqs={getSeo(SLUG, locale).faqs} />
 

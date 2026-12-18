@@ -1,10 +1,50 @@
 import { useEffect, useRef, useState } from 'react';
 import { classes } from '~/utils/style';
 
+// Every video on the page that is in view, with how much of it is visible.
+const inView = new Map();
+
+// Decoding video is the heaviest thing a page does while scrolling. A phone
+// plays one video at a time, the one that is most in view. A larger screen
+// plays every video that is at least a third visible.
+let scrolling = false;
+let idle = 0;
+let listening = false;
+
+const sync = () => {
+  if (scrolling) return;
+  const single = window.innerWidth < 700;
+  let best = null;
+  let bestRatio = 0;
+  inView.forEach((ratio, element) => {
+    if (ratio > bestRatio) {
+      best = element;
+      bestRatio = ratio;
+    }
+  });
+  inView.forEach((ratio, element) => {
+    const play = single ? element === best && ratio > 0.3 : ratio > 0.3;
+    if (play) element.play?.().catch(() => {});
+    else element.pause?.();
+  });
+};
+
+// While the page scrolls the videos hold still, so every frame goes to the
+// scroll itself. They pick up again the moment the page comes to rest.
+const onScroll = () => {
+  if (!scrolling) {
+    scrolling = true;
+    inView.forEach((ratio, element) => element.pause?.());
+  }
+  clearTimeout(idle);
+  idle = setTimeout(() => {
+    scrolling = false;
+    sync();
+  }, 160);
+};
+
 // Plays a background video only while it is on screen, and does not fetch a
-// byte before that. Four autoplaying videos on one page was enough to make
-// the whole site stutter: every one of them was being downloaded and decoded
-// at the same time, next to the WebGL sphere.
+// byte before that.
 export const LazyVideo = ({ src, className, poster, eager, ...props }) => {
   const ref = useRef();
   const [load, setLoad] = useState(false);
@@ -17,24 +57,44 @@ export const LazyVideo = ({ src, className, poster, eager, ...props }) => {
 
   useEffect(() => {
     const element = ref.current;
-    if (!element) return;
+    if (!element) return undefined;
 
-    const observer = new IntersectionObserver(
+    // Fetch a little before it arrives.
+    const loader = new IntersectionObserver(
       entries => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setLoad(true);
-            element.play?.().catch(() => {});
-          } else {
-            element.pause?.();
-          }
+        if (entries.some(entry => entry.isIntersecting)) {
+          setLoad(true);
+          loader.disconnect();
         }
       },
       { rootMargin: '200px 0px' }
     );
 
-    observer.observe(element);
-    return () => observer.disconnect();
+    const player = new IntersectionObserver(
+      entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) inView.set(element, entry.intersectionRatio);
+          else {
+            inView.delete(element);
+            element.pause?.();
+          }
+        }
+        sync();
+      },
+      { threshold: [0, 0.3, 0.6, 0.9] }
+    );
+
+    loader.observe(element);
+    player.observe(element);
+    if (!listening) {
+      listening = true;
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+    return () => {
+      loader.disconnect();
+      player.disconnect();
+      inView.delete(element);
+    };
   }, []);
 
   return (
@@ -49,6 +109,7 @@ export const LazyVideo = ({ src, className, poster, eager, ...props }) => {
       playsInline
       poster={poster}
       preload={eager ? 'metadata' : 'none'}
+      onLoadedData={sync}
       {...props}
     >
       {load && <source src={src} type="video/mp4" />}

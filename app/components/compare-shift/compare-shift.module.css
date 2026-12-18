@@ -1,0 +1,190 @@
+/* One panel, two sides. --p runs from 0 to 1 while the panel scrolls through
+   the screen, --t is the same thing for one row. */
+.panel {
+  --p: 0;
+  --gap: clamp(56px, 9vw, 132px);
+
+  position: relative;
+  padding: var(--spaceXL) var(--space2XL) var(--space2XL);
+  border: 1px solid color-mix(in lab, var(--text) 14%, transparent);
+  border-radius: 28px;
+  overflow: hidden;
+  isolation: isolate;
+
+  @media (--mediaMobile) {
+    padding: var(--spaceL);
+    border-radius: 22px;
+  }
+}
+
+/* The right side colours in from the top as the rows are solved. */
+.wash {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: calc(50% - var(--gap) / 2 + var(--space2XL) - var(--spaceL));
+  background: linear-gradient(
+    180deg,
+    color-mix(in lab, var(--accent) 12%, transparent),
+    color-mix(in lab, var(--accent) 5%, transparent)
+  );
+  border-left: 1px solid color-mix(in lab, var(--accent) 40%, transparent);
+  transform-origin: center top;
+  transform: scaleY(clamp(0, calc(var(--p) * 1.25), 1));
+
+  @media (--mediaMobile) {
+    display: none;
+  }
+}
+
+.heads,
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--gap) minmax(0, 1fr);
+  align-items: center;
+
+  @media (--mediaMobile) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.heads {
+  padding-bottom: var(--spaceL);
+
+  @media (--mediaMobile) {
+    display: none;
+  }
+}
+
+.head {
+  margin: 0;
+  font-family: var(--monoFontStack);
+  font-size: var(--fontSizeBodyXS);
+  font-weight: var(--fontWeightRegular);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--textLight);
+
+  &[data-tone='after'] {
+    color: var(--accentText);
+  }
+}
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  --t: clamp(0, calc(var(--p) * (var(--n) + 1.2) - var(--i) - 0.35), 1);
+
+  padding: var(--spaceL) 0;
+  border-top: 1px solid color-mix(in lab, var(--text) 10%, transparent);
+
+  @media (--mediaMobile) {
+    padding: var(--spaceM) 0 var(--spaceL);
+  }
+}
+
+.before,
+.after {
+  margin: 0;
+  font-size: var(--fontSizeBodyM);
+  line-height: 1.5;
+}
+
+.before {
+  color: var(--textBody);
+  opacity: calc(1 - var(--t) * 0.55);
+}
+
+/* A line that is drawn through the sentence, also when it wraps. */
+.strike {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 56%;
+  background-size: calc(var(--t) * 100%) 1px;
+}
+
+.link {
+  position: relative;
+  height: 1px;
+  margin: 0 var(--spaceM);
+
+  @media (--mediaMobile) {
+    width: 1px;
+    height: 22px;
+    margin: var(--spaceS) 0 var(--spaceS) 9px;
+  }
+}
+
+.line {
+  position: absolute;
+  inset: 0;
+  background: var(--accentText);
+  transform-origin: left center;
+  transform: scaleX(var(--t));
+
+  @media (--mediaMobile) {
+    transform-origin: center top;
+    transform: scaleY(var(--t));
+  }
+}
+
+.dot {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--t) * 100%);
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: var(--accentText);
+  box-shadow: 0 0 0 4px color-mix(in lab, var(--accent) 22%, transparent);
+  opacity: clamp(0, calc(var(--t) * 8), 1);
+
+  @media (--mediaMobile) {
+    top: calc(var(--t) * 100%);
+    left: 50%;
+  }
+}
+
+.after {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: var(--spaceM);
+  align-items: start;
+  color: var(--textTitle);
+  opacity: calc(0.22 + var(--t) * 0.78);
+  transform: translate3d(calc((1 - var(--t)) * -14px), 0, 0);
+
+  @media (--mediaMobile) {
+    transform: none;
+  }
+}
+
+.check {
+  width: 20px;
+  height: 20px;
+  margin-top: 0.15em;
+  overflow: visible;
+}
+
+.check circle {
+  fill: color-mix(in lab, var(--accent) calc(var(--t) * 100%), transparent);
+  stroke: color-mix(in lab, var(--accentText) 70%, transparent);
+  stroke-width: 1;
+}
+
+.check path {
+  fill: none;
+  stroke: #04181c;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - clamp(0, calc(var(--t) * 2 - 1), 1));
+}

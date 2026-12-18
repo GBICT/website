@@ -1,0 +1,288 @@
+/* One card that plays a task twice, today and once it runs. */
+.scene {
+  --hair: color-mix(in lab, var(--text) 12%, transparent);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tone: color-mix(in lab, var(--text) 55%, transparent);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: var(--space2XL);
+  align-items: start;
+  font-variant-numeric: tabular-nums;
+
+  &[data-tone='after'] {
+    --tone: var(--accent);
+  }
+
+  @media (--mediaTablet) {
+    grid-template-columns: 1fr;
+    gap: var(--spaceXL);
+  }
+}
+
+/* --- tabs --- */
+.tabs {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  margin-bottom: var(--spaceL);
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  background: color-mix(in lab, var(--text) 4%, transparent);
+}
+
+.tab {
+  position: relative;
+  z-index: 1;
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: var(--fontSizeBodyXS);
+  color: var(--textLight);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--durationS) ease;
+
+  &[data-on='true'] {
+    color: var(--textTitle);
+  }
+}
+
+.tabGlider {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 999px;
+  background: color-mix(in lab, var(--text) 10%, transparent);
+  transition: transform 500ms var(--ease), background 400ms ease;
+}
+
+.scene[data-tone='after'] .tabGlider {
+  transform: translate3d(100%, 0, 0);
+  background: color-mix(in lab, var(--accent) 22%, transparent);
+}
+
+/* --- card --- */
+.card {
+  padding: var(--spaceXL);
+  border: 1px solid color-mix(in lab, var(--tone) 40%, var(--hair));
+  border-radius: 24px;
+  background: radial-gradient(
+      90% 70% at 100% 0%,
+      color-mix(in lab, var(--tone) 12%, transparent),
+      transparent 65%
+    ),
+    color-mix(in lab, var(--text) 3%, var(--background));
+  box-shadow: 0 40px 70px -50px color-mix(in lab, var(--tone) 55%, transparent);
+  transition: border-color 500ms ease, box-shadow 500ms ease;
+
+  @media (--mediaMobile) {
+    padding: var(--spaceL);
+    border-radius: 18px;
+  }
+}
+
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spaceM);
+  padding-bottom: var(--spaceM);
+  border-bottom: 1px solid var(--hair);
+}
+
+.task {
+  margin: 0;
+  font-size: var(--fontSizeBodyM);
+  font-weight: var(--fontWeightMedium);
+  color: var(--textTitle);
+}
+
+.sub {
+  margin: 4px 0 0;
+  font-size: var(--fontSizeBodyXS);
+  color: var(--textLight);
+}
+
+.tag {
+  flex: none;
+  padding: 5px 12px;
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--textLight);
+}
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid color-mix(in lab, var(--text) 7%, transparent);
+  opacity: 0.4;
+  transition: opacity 350ms ease;
+
+  &[data-now='true'] {
+    opacity: 0.75;
+  }
+
+  &[data-done='true'] {
+    opacity: 1;
+  }
+}
+
+.mark {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in lab, var(--text) 35%, transparent);
+  transition: background 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+}
+
+.row[data-now='true'] .mark {
+  border-color: var(--tone);
+  box-shadow: 0 0 0 4px color-mix(in lab, var(--tone) 18%, transparent);
+}
+
+.row[data-done='true'] .mark {
+  background: var(--tone);
+  border-color: var(--tone);
+}
+
+.rowBody {
+  flex: 1;
+  min-width: 0;
+
+  & strong {
+    display: block;
+    font-size: var(--fontSizeBodyS);
+    font-weight: var(--fontWeightMedium);
+    color: var(--textTitle);
+  }
+
+  & em {
+    display: block;
+    margin-top: 2px;
+    font-style: normal;
+    font-size: var(--fontSizeBodyXS);
+    color: var(--textLight);
+  }
+}
+
+.when {
+  flex: none;
+  font-size: var(--fontSizeBodyXS);
+  color: var(--textLight);
+}
+
+.row[data-done='true'] .when {
+  color: var(--textTitle);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spaceM);
+  padding-top: var(--spaceL);
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  transition: opacity 400ms ease, transform 600ms var(--ease);
+
+  &[data-shown='true'] {
+    opacity: 1;
+    transform: none;
+  }
+
+  & span {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--textLight);
+  }
+
+  & strong {
+    display: block;
+    margin-top: 4px;
+    font-size: var(--fontSizeBodyL);
+    font-weight: var(--fontWeightMedium);
+    color: var(--textTitle);
+  }
+}
+
+.scene[data-tone='after'] .stats strong {
+  color: var(--accentText);
+}
+
+/* --- the list next to it --- */
+.listCol {
+  padding-top: calc(var(--spaceL) + 46px);
+
+  @media (--mediaTablet) {
+    padding-top: 0;
+  }
+}
+
+.listTitle {
+  margin-bottom: var(--spaceM);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spaceM);
+}
+
+.listItem {
+  position: relative;
+  padding-left: var(--spaceL);
+  color: var(--textBody);
+  font-size: var(--fontSizeBodyM);
+  line-height: 1.55;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 10px;
+    height: 1.5px;
+    background: var(--tone);
+  }
+}
+
+@media (--mediaUseMotion) {
+  .listItem {
+    animation: compare-in 600ms var(--ease) both;
+    animation-delay: calc(var(--i) * 70ms);
+  }
+}
+
+@keyframes compare-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
