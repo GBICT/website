@@ -244,6 +244,50 @@ const services = [
     },
   },
   {
+    slug: 'ai-scan-en-roadmap',
+    title: { en: 'AI scan & roadmap', nl: 'AI-scan & roadmap' },
+    statement: {
+      en: 'Before you build anything with AI, you need to know where it actually pays off.',
+      nl: 'Voor je iets met AI bouwt, moet je weten waar het zich echt terugverdient.',
+    },
+    summary: {
+      en: 'A fixed, short engagement that goes through your processes and tells you where AI earns money in your business, what each step costs and what it returns, in the order worth doing.',
+      nl: 'Een vast, kort traject dat je processen langsgaat en je vertelt waar AI in jouw bedrijf geld oplevert, wat elke stap kost en oplevert, in de volgorde die het waard is.',
+    },
+    body: {
+      en: [
+        'Most businesses know AI is going to change something about their work, but not what, not where and not what it is worth. So either nothing happens, or a tool gets bought that nobody uses three months later. Both cost money. The question is not whether you should do something with AI, but which part of your work is worth it first, and what that one thing returns.',
+        'The scan answers that question with numbers. We go through your processes with the people who do the work, find where the same hours go every week, and measure what that costs you. Then we check each of those places against what AI can actually do today, not what it is promised to do. Some of it is worth automating. Some of it is cheaper to fix by changing how you work. We tell you which is which.',
+        'You come out with a roadmap: a list of the places where AI earns its keep in your business, each one with what it costs to build, what it saves per month and how long before it has paid for itself, sorted so the strongest return is first. Plus the places where the answer is no, and why, because knowing where not to spend is worth as much as knowing where to start.',
+        'The scan is a standalone engagement with a fixed price and a fixed end date. You own the result. You can take it to any supplier, or carry it out yourself. If you want us to build the first step, we already know your business and can start straight away, but that is your call and never a condition.',
+      ],
+      nl: [
+        'De meeste bedrijven weten dat AI iets aan hun werk gaat veranderen, maar niet wat, niet waar en niet wat het waard is. Dus gebeurt er niets, of wordt er een tool gekocht die drie maanden later niemand meer gebruikt. Allebei kost het geld. De vraag is niet of je iets met AI moet doen, maar welk deel van je werk het als eerste waard is, en wat dat ene ding oplevert.',
+        'De scan beantwoordt die vraag met cijfers. We gaan je processen langs met de mensen die het werk doen, zoeken waar elke week dezelfde uren in gaan, en meten wat dat je kost. Daarna leggen we elk van die plekken naast wat AI vandaag echt kan, niet wat ervan beloofd wordt. Een deel is het automatiseren waard. Een deel los je goedkoper op door anders te werken. Wij zeggen je welk deel welk is.',
+        'Je komt eruit met een roadmap: een lijst van de plekken waar AI zich in jouw bedrijf terugverdient, per plek wat het kost om te bouwen, wat het per maand bespaart en hoe lang het duurt voor het eruit is, gesorteerd op wat het snelst oplevert. Plus de plekken waar het antwoord nee is, en waarom, want weten waar je niet moet investeren is net zoveel waard als weten waar je begint.',
+        'De scan is een losstaand traject met een vaste prijs en een vaste einddatum. Het resultaat is van jou. Je kunt ermee naar elke leverancier, of het zelf uitvoeren. Wil je dat wij de eerste stap bouwen, dan kennen we je bedrijf al en kunnen we direct beginnen, maar dat is jouw keuze en nooit een voorwaarde.',
+      ],
+    },
+    points: {
+      en: [
+        'A fixed price and a fixed end date, so you know what you are buying',
+        'Every opportunity with a cost, a monthly saving and a payback time',
+        'Independent. Where AI is not the answer, we say so',
+        'The result is yours, with no obligation to build it with us',
+      ],
+      nl: [
+        'Een vaste prijs en een vaste einddatum, dus je weet wat je koopt',
+        'Elke kans met kosten, maandelijkse besparing en terugverdientijd',
+        'Onafhankelijk. Waar AI niet het antwoord is, zeggen we dat',
+        'Het resultaat is van jou, zonder verplichting om het bij ons te bouwen',
+      ],
+    },
+    closing: {
+      en: 'Know where AI pays off before you spend a euro on building it.',
+      nl: 'Weet waar AI zich terugverdient voordat je een euro aan bouwen uitgeeft.',
+    },
+  },
+  {
     slug: 'modernising-systems',
     title: { en: 'Modernising existing systems', nl: 'Bestaande systemen moderniseren' },
     statement: {
