@@ -1,46 +1,61 @@
-.profile {
+/* How we work. A tall section with a sticky screen: scrolling down moves the
+   row of cards sideways. On a phone it is a row you swipe. */
+.wrap {
+  --padL: max(var(--spaceOuter), calc((100vw - var(--maxWidthL)) / 2));
+  --padR: var(--padL);
+  --p: 0;
+  --shift: 0px;
+
+  position: relative;
   width: 100vw;
-  display: flex;
-  justify-content: center;
-  padding-top: var(--space5XL);
-  padding-bottom: var(--space5XL);
-  padding-right: var(--spaceOuter);
-  padding-left: var(--spaceOuter);
+  height: calc(100vh + var(--count) * 30vh);
   border-top: 1px solid color-mix(in lab, var(--text) 12%, transparent);
 
   @media (--mediaTablet) {
-    padding-right: 80px;
-    padding-left: 160px;
-  }
-
-  @media (--mediaMobile) {
-    padding-right: var(--spaceOuter);
-    padding-left: var(--spaceOuter);
+    --padL: 160px;
+    --padR: 80px;
   }
 
   @media (--mediaMobile), (--mediaMobileLS) {
-    padding-top: var(--space4XL);
-    padding-bottom: var(--space4XL);
+    --padL: var(--spaceOuter);
+    --padR: var(--spaceOuter);
+
+    height: auto;
   }
 }
 
-.inner {
-  width: 100%;
-  max-width: var(--maxWidthL);
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+
+  @media (--mediaMobile), (--mediaMobileLS) {
+    position: static;
+    height: auto;
+    padding: var(--space3XL) 0;
+  }
 }
 
 .head {
-  margin-bottom: var(--space3XL);
-  opacity: 0;
-  transition: opacity var(--durationXL) ease;
-}
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spaceXL);
+  padding-left: var(--padL);
+  padding-right: var(--padR);
+  margin-bottom: var(--spaceXL);
 
-.head[data-visible='true'] {
-  opacity: 1;
+  @media (--mediaMobile), (--mediaMobileLS) {
+    margin-bottom: var(--spaceL);
+  }
 }
 
 .kicker {
-  margin-bottom: var(--spaceM);
+  margin-bottom: var(--spaceS);
   font-family: var(--monoFontStack);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -48,132 +63,193 @@
 }
 
 .title {
-  max-width: 20ch;
+  max-width: 18ch;
   color: var(--textTitle);
 }
 
-/* --- Vertical timeline --- */
-.timeline {
+.meter {
+  display: flex;
+  align-items: center;
+  gap: var(--spaceM);
+  padding-bottom: 0.5em;
+  font-family: var(--monoFontStack);
+  font-size: var(--fontSizeBodyS);
+  color: var(--textLight);
+  white-space: nowrap;
+
+  @media (--mediaMobile), (--mediaMobileLS) {
+    display: none;
+  }
+}
+
+.meterNow {
+  color: var(--textTitle);
+}
+
+.meterBar {
   position: relative;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+  width: clamp(90px, 12vw, 180px);
+  height: 1px;
+  background: color-mix(in lab, var(--text) 22%, transparent);
+}
+
+.meterFill {
+  position: absolute;
+  inset: -0.5px 0;
+  background: var(--accentText);
+  transform-origin: left center;
+  transform: scaleX(var(--p));
+}
+
+.viewport {
+  width: 100%;
+  /* Cards fade out at the left edge of the text column, clear of the menu. */
+  mask-image: linear-gradient(
+    to right,
+    transparent calc(var(--padL) - 72px),
+    #000 calc(var(--padL) - 8px)
+  );
+
+  @media (--mediaMobile), (--mediaMobileLS) {
+    mask-image: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: var(--padL);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
 }
 
 .track {
-  position: absolute;
-  left: 10px;
-  top: 8px;
-  bottom: 8px;
-  width: 2px;
-  background: color-mix(in lab, var(--text) 14%, transparent);
-  border-radius: 2px;
-  overflow: hidden;
+  --cardW: clamp(250px, 23vw, 330px);
 
-  @media (--mediaMobile) {
-    left: 7px;
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--padR) 0 var(--padL);
+  display: flex;
+  gap: var(--spaceXL);
+  width: max-content;
+  transform: translate3d(calc(var(--p) * var(--shift) * -1), 0, 0);
+  will-change: transform;
+
+  @media (--mediaMobile), (--mediaMobileLS) {
+    --cardW: 74vw;
+
+    gap: var(--spaceL);
+    transform: none;
   }
 }
 
-.trackFill {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 0;
-  background: var(--accentText);
-}
-
-@media (--mediaUseMotion) {
-  .trackFill {
-    transition: height 2s linear;
-  }
-}
-
-.timeline[data-visible='true'] .trackFill {
-  height: 100%;
-}
-
-.step {
-  display: grid;
-  grid-template-columns: 22px 1fr;
-  column-gap: var(--space2XL);
-  padding-bottom: var(--space4XL);
-
-  @media (--mediaMobile) {
-    grid-template-columns: 16px 1fr;
-    column-gap: var(--spaceL);
-    padding-bottom: var(--space3XL);
-  }
-}
-
-.step:last-child {
-  padding-bottom: 0;
-}
-
-.dot {
-  grid-column: 1;
-  justify-self: center;
-  align-self: start;
-  margin-top: 7px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--background);
-  border: 2px solid color-mix(in lab, var(--text) 24%, transparent);
-  z-index: 1;
-  transition: border-color var(--durationM) ease var(--delay, 0ms),
-    background var(--durationM) ease var(--delay, 0ms),
-    box-shadow var(--durationM) ease var(--delay, 0ms);
-
-  @media (--mediaMobile) {
-    width: 12px;
-    height: 12px;
-  }
-}
-
-.timeline[data-visible='true'] .dot {
-  background: var(--accentText);
-  border-color: var(--accentText);
-  box-shadow: 0 0 0 5px color-mix(in lab, var(--accentText) 16%, transparent);
-}
-
-.stepMain {
-  grid-column: 2;
+.card {
+  flex: none;
+  width: var(--cardW);
+  scroll-snap-align: start;
   opacity: 0;
-  transition: opacity var(--durationL) ease var(--delay, 0ms);
-
-  @media (--mediaUseMotion) {
-    transition-property: opacity, transform;
-    transform: translate3d(0, var(--spaceM), 0);
-  }
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 0.9s ease calc(var(--i) * 90ms),
+    transform 0.9s var(--bezierFastoutSlowin) calc(var(--i) * 90ms);
 }
 
-.timeline[data-visible='true'] .stepMain {
+.wrap[data-visible='true'] .card {
   opacity: 1;
   transform: none;
 }
 
-.stepHead {
+@media (--mediaReduceMotion) {
+  .card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+.art {
+  position: relative;
+  height: clamp(200px, 40vh, 410px);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #f1ece1;
+  transform: translateZ(0);
+
+  @media (--mediaMobile), (--mediaMobileLS) {
+    height: 86vw;
+    max-height: 420px;
+  }
+}
+
+.art img {
+  position: absolute;
+  top: 0;
+  left: -5%;
+  width: 110%;
+  height: 100%;
+  object-fit: cover;
+  transform: translate3d(calc((var(--c) - var(--p)) * 4%), 0, 0) scale(1.01);
+  transition: transform 0.9s var(--bezierFastoutSlowin);
+
+  @media (--mediaMobile), (--mediaMobileLS) {
+    transform: none;
+  }
+}
+
+.card[data-now='true'] .art img {
+  transform: translate3d(calc((var(--c) - var(--p)) * 4%), 0, 0) scale(1.05);
+
+  @media (--mediaMobile), (--mediaMobileLS) {
+    transform: none;
+  }
+}
+
+/* The line under each painting fills as the row reaches that step. */
+.rule {
+  position: relative;
+  display: block;
+  height: 1px;
+  margin: var(--spaceL) 0 var(--spaceM);
+  background: color-mix(in lab, var(--text) 16%, transparent);
+}
+
+.ruleFill {
+  position: absolute;
+  inset: -0.5px 0;
+  background: var(--accentText);
+  transform-origin: left center;
+  transform: scaleX(clamp(0, calc(var(--p) * (var(--count) - 1) - var(--i) + 1), 1));
+
+  @media (--mediaMobile), (--mediaMobileLS) {
+    transform: none;
+  }
+}
+
+.cardHead {
   display: flex;
   align-items: baseline;
-  gap: var(--spaceM);
+  gap: var(--spaceS);
   margin-bottom: var(--spaceS);
 }
 
 .num {
   font-family: var(--monoFontStack);
-  font-size: var(--fontSizeH4);
-  font-weight: var(--fontWeightBold);
-  line-height: 1;
+  font-size: var(--fontSizeBodyXS);
   color: var(--accentText);
 }
 
-.stepLabel {
+.label {
   color: var(--textTitle);
 }
 
-.stepText {
-  max-width: 62ch;
+.text {
+  margin: 0;
+  font-size: var(--fontSizeBodyS);
+  line-height: 1.6;
+  color: var(--textLight);
+  transition: color 0.5s ease;
+}
+
+.card[data-now='true'] .text {
   color: var(--textBody);
 }

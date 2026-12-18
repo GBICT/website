@@ -14,8 +14,8 @@
   }
 
   @media (--mediaMobile) {
-    padding-right: var(--spaceOuter);
-    padding-left: var(--spaceOuter);
+    padding-right: var(--spaceL);
+    padding-left: var(--spaceL);
   }
 
   @media (--mediaMobile), (--mediaMobileLS) {
@@ -24,15 +24,61 @@
   }
 }
 
-.inner {
+.theme {
   width: 100%;
-  max-width: var(--maxWidthL);
-  opacity: 0;
-  transition: opacity var(--durationXL) ease;
+  max-width: calc(var(--maxWidthL) + 160px);
 }
 
-.inner[data-visible='true'] {
-  opacity: 1;
+/* One dark room, in both themes: the film of the coordinator is shot on black. */
+.panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #030405;
+  color: var(--textBody);
+  padding: clamp(28px, 4vw, 64px);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(16px, 3vw, 48px);
+  align-items: center;
+  min-height: min(78vh, 720px);
+
+  @media (--mediaTablet) {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  @media (--mediaMobile) {
+    border-radius: 20px;
+    padding: 24px 18px 28px;
+  }
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 38% 60% at 74% 50%,
+    color-mix(in lab, var(--accent) 16%, transparent) 0%,
+    rgb(90 100 105 / 0.12) 46%,
+    transparent 72%
+  );
+
+  @media (--mediaUseMotion) {
+    animation: drift 26s ease-in-out infinite;
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(-3%, 0) scale(1);
+  }
+  50% {
+    transform: translate(3%, 3%) scale(1.06);
+  }
 }
 
 .kicker {
@@ -40,40 +86,67 @@
   font-family: var(--monoFontStack);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accentText);
+  color: var(--accent);
 }
 
 .title {
   margin-bottom: var(--spaceL);
-  max-width: 20ch;
-  color: var(--textTitle);
+  max-width: 14ch;
+  color: #fff;
 }
 
 .copy {
-  max-width: 56ch;
-  color: var(--textBody);
+  max-width: 44ch;
+  color: rgb(255 255 255 / 0.68);
 }
 
-.stream {
-  margin: var(--spaceM) 0 var(--space2XL);
-  min-height: 1.6em;
+.robot {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  mask-image: radial-gradient(
+    circle at 50% 50%,
+    #000 30%,
+    rgb(0 0 0 / 0.85) 45%,
+    rgb(0 0 0 / 0.35) 58%,
+    transparent 70%
+  );
+
+  width: 100%;
+  max-width: 620px;
+  justify-self: center;
+
+  @media (--mediaTablet) {
+    order: -1;
+    max-width: 420px;
+  }
+
+  @media (--mediaMobile) {
+    max-width: 300px;
+  }
 }
 
-.streamText {
-  font-size: var(--fontSizeH3);
-  font-weight: var(--fontWeightMedium);
-  line-height: 1.2;
-  color: var(--accentText);
+/* The film has green lights. Turned to our own colour. */
+.robot video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: hue-rotate(46deg) saturate(1.15);
 }
 
 .link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--spaceS);
+  margin-top: var(--spaceXL);
   padding: var(--spaceM) var(--space2XL);
   border-radius: 8px;
-  border: 1px solid color-mix(in lab, var(--text) 22%, transparent);
-  color: var(--textTitle);
+  border: 1px solid rgb(255 255 255 / 0.22);
+  color: #fff;
   font-size: var(--fontSizeBodyM);
   font-weight: var(--fontWeightMedium);
   text-decoration: none;
@@ -82,7 +155,11 @@
 
 @media (hover: hover) {
   .link:hover {
-    border-color: var(--accentText);
-    color: var(--accentText);
+    border-color: var(--accent);
+    color: var(--accent);
   }
+}
+
+.lead {
+  position: relative;
 }

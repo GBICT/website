@@ -1,3 +1,5 @@
+import { StampScene } from '~/components/stamp-scene';
+import { Sectors } from './sectors';
 import { Footer } from '~/components/footer';
 import { baseMeta } from '~/utils/meta';
 import { Intro } from './intro';
@@ -68,6 +70,7 @@ export const Home = () => {
         scrollIndicatorHidden={scrollIndicatorHidden}
       />
       <ServicesOverview />
+      <Sectors />
       <AiStatement />
       <Profile
         sectionRef={details}
@@ -75,6 +78,7 @@ export const Home = () => {
         id="details"
       />
       <WhyUs />
+      <StampScene />
       <ContactCta
         sectionRef={contact}
         visible={visibleSections.includes(contact.current)}
