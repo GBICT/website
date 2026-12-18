@@ -84,10 +84,13 @@ export const links = () => [
     crossOrigin: '',
   },
   { rel: 'manifest', href: '/manifest.json' },
-  { rel: 'icon', href: '/favicon.ico' },
-  { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
-  { rel: 'shortcut_icon', href: '/shortcut.png', type: 'image/png', sizes: '64x64' },
-  { rel: 'apple-touch-icon', href: '/icon-256.png', sizes: '256x256' },
+  // New file names on purpose: the old /favicon.* paths were stuck in the
+  // Cloudflare edge cache with the template icon, which is what Google kept
+  // showing next to gbict.nl.
+  { rel: 'icon', href: '/icoon-gbict.ico', sizes: '48x48' },
+  { rel: 'icon', href: '/icoon-gbict.svg', type: 'image/svg+xml' },
+  { rel: 'icon', href: '/icoon-gbict-256.png', type: 'image/png', sizes: '256x256' },
+  { rel: 'apple-touch-icon', href: '/icoon-gbict-256.png', sizes: '256x256' },
   { rel: 'author', href: '/humans.txt', type: 'text/plain' },
 ];
 

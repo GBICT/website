@@ -1,7 +1,7 @@
 import config from '~/config.json';
 
 const { name, url } = config;
-const defaultOgImage = `${url}/social-image.png`;
+const defaultOgImage = `${url}/deelplaatje-gbict.png`;
 
 export const organizationSchema = {
   '@context': 'https://schema.org',
@@ -9,7 +9,7 @@ export const organizationSchema = {
   '@id': `${url}/#organization`,
   name,
   url,
-  logo: `${url}/icon-512.png`,
+  logo: `${url}/icoon-gbict-512.png`,
   image: defaultOgImage,
   email: 'info@gbict.nl',
   description:
