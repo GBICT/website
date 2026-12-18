@@ -78,7 +78,8 @@ const Journey = ({ c, services }) => {
       const rect = el.getBoundingClientRect();
       const dist = el.offsetHeight - window.innerHeight;
       const p = Math.min(1, Math.max(0, -rect.top / (dist || 1)));
-      if (videoRef.current && !reduce) {
+      // Not on a phone: resizing a playing film with every scroll step stutters there.
+      if (videoRef.current && !reduce && window.innerWidth > 696) {
         const scale = 1 + p * 0.42;
         const drift = Math.sin(p * Math.PI * 2) * 3.5;
         const rot = Math.sin(p * Math.PI * 2) * 2;
