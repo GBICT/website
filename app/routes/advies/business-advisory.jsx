@@ -19,7 +19,7 @@ import styles from './business-advisory.module.css';
 const SLUG = 'business-advisory';
 
 const DisplacementSphere = lazy(() =>
-  import('~/routes/home/displacement-sphere').then(module => ({
+  import('~/components/displacement-sphere').then(module => ({
     default: module.DisplacementSphere,
   }))
 );
