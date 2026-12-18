@@ -138,6 +138,9 @@
 
   @media (--mediaMobile), (--mediaMobileLS) {
     --cardW: 74vw;
+    /* On a phone the row is swiped by hand. Kept as one moving layer it is
+       six screens wide, far too much for a phone to hold ready. */
+    will-change: auto;
 
     gap: var(--spaceL);
     transform: none;
