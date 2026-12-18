@@ -8,6 +8,10 @@
   justify-content: center;
   padding: var(--spaceM);
   pointer-events: none;
+
+  @media (--mediaMobile) {
+    padding: var(--spaceS);
+  }
 }
 
 .inner {
@@ -20,15 +24,16 @@
   padding: var(--spaceL) var(--spaceXL);
   border-radius: 12px;
   border: 1px solid color-mix(in lab, var(--text) 16%, transparent);
+  /* Solid, no blur: a blurred panel over a scrolling page costs a phone a
+     full repaint on every frame. */
   background: color-mix(in lab, var(--background) 82%, black);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
 
   @media (--mediaMobile) {
     flex-direction: column;
     align-items: stretch;
-    gap: var(--spaceL);
-    padding: var(--spaceL);
+    gap: var(--spaceM);
+    padding: var(--spaceM);
   }
 }
 
@@ -38,6 +43,11 @@
   font-size: var(--fontSizeBodyS);
   line-height: 1.5;
   color: var(--textBody);
+
+  @media (--mediaMobile) {
+    font-size: var(--fontSizeBodyXS);
+    line-height: 1.4;
+  }
 }
 
 .actions {
@@ -46,7 +56,11 @@
   flex-shrink: 0;
 
   @media (--mediaMobile) {
-    justify-content: flex-end;
+    justify-content: stretch;
+
+    & > * {
+      flex: 1;
+    }
   }
 }
 

@@ -104,14 +104,6 @@
   position: relative;
   aspect-ratio: 1;
   overflow: hidden;
-  mask-image: radial-gradient(
-    circle at 50% 50%,
-    #000 30%,
-    rgb(0 0 0 / 0.85) 45%,
-    rgb(0 0 0 / 0.35) 58%,
-    transparent 70%
-  );
-
   width: 100%;
   max-width: 620px;
   justify-self: center;
@@ -124,6 +116,22 @@
   @media (--mediaMobile) {
     max-width: 300px;
   }
+}
+
+/* Fades the edge of the film into the panel. A plain layer on top: a mask on
+   a playing film makes a phone redraw it every frame. */
+.robot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 50%,
+    transparent 30%,
+    rgb(3 4 5 / 0.15) 45%,
+    rgb(3 4 5 / 0.65) 58%,
+    #030405 70%
+  );
 }
 
 /* The film has green lights. Turned to our own colour. */

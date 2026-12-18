@@ -145,6 +145,11 @@
   max-width: var(--maxWidthL);
   padding-top: var(--space4XL);
   border-top: 1px solid color-mix(in lab, var(--text) 15%, transparent);
+
+  /* On a phone the parts follow each other closely, without empty screens. */
+  @media (--mediaMobile) {
+    padding-top: var(--space2XL);
+  }
 }
 
 /* Growing accent line next to the kicker */

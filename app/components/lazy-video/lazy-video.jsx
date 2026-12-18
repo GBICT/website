@@ -10,6 +10,14 @@ const inView = new Map();
 let scrolling = false;
 let idle = 0;
 let listening = false;
+// Videos that have come close but still have to be fetched. Starting a video
+// costs a phone a visible stutter, so that waits until the page is at rest.
+const waiting = new Set();
+
+const flush = () => {
+  waiting.forEach(start => start());
+  waiting.clear();
+};
 
 const sync = () => {
   if (scrolling) return;
@@ -39,6 +47,7 @@ const onScroll = () => {
   clearTimeout(idle);
   idle = setTimeout(() => {
     scrolling = false;
+    flush();
     sync();
   }, 160);
 };
@@ -63,7 +72,9 @@ export const LazyVideo = ({ src, className, poster, eager, ...props }) => {
     const loader = new IntersectionObserver(
       entries => {
         if (entries.some(entry => entry.isIntersecting)) {
-          setLoad(true);
+          const start = () => setLoad(true);
+          if (scrolling) waiting.add(start);
+          else start();
           loader.disconnect();
         }
       },
