@@ -56,17 +56,50 @@ export const DecoderText = memo(
       const content = text.split('');
       let animation;
 
-      const renderOutput = () => {
-        const characterMap = output.current.map(item => {
-          return `<span class="${styles[item.type]}">${item.value}</span>`;
-        });
+      // The letters keep their own element for the whole run. Only a letter
+      // that changed is touched, and once the text is complete nothing is
+      // written any more. Rebuilding the title on every frame made a phone
+      // stutter while scrolling.
+      let cells = [];
+      let done = false;
 
-        containerInstance.innerHTML = characterMap.join('');
+      const renderOutput = () => {
+        const items = output.current;
+
+        if (cells.length !== items.length) {
+          containerInstance.textContent = '';
+          cells = items.map(() => {
+            const cell = document.createElement('span');
+            containerInstance.appendChild(cell);
+            return { cell, type: null, value: null };
+          });
+        }
+
+        items.forEach((item, index) => {
+          const current = cells[index];
+          if (current.type !== item.type) {
+            current.cell.className = styles[item.type];
+            current.type = item.type;
+          }
+          if (current.value !== item.value) {
+            current.cell.textContent = item.value;
+            current.value = item.value;
+          }
+        });
       };
 
+      let lastRender = 0;
+
       const unsubscribeSpring = decoderSpring.on('change', value => {
+        if (done) return;
+        const now = performance.now();
+        const complete = value >= content.length;
+        // Scrambling 20 times a second looks the same as 60 and costs a third.
+        if (!complete && now - lastRender < 48) return;
+        lastRender = now;
         output.current = shuffle(content, output.current, value);
         renderOutput();
+        if (complete) done = true;
       });
 
       const startSpring = async () => {
