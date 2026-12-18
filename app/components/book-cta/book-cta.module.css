@@ -1,0 +1,47 @@
+@layer components {
+  .cta {
+    position: fixed;
+    right: var(--spaceOuter);
+    bottom: var(--spaceOuter);
+    z-index: var(--zIndex4);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spaceS);
+    padding: var(--spaceM) var(--spaceL);
+    border-radius: 100px;
+    background: var(--accent);
+    color: var(--background);
+    font-family: var(--fontStack);
+    font-size: var(--fontSizeBodyS);
+    font-weight: var(--fontWeightMedium);
+    line-height: 1;
+    text-decoration: none;
+    box-shadow: 0 6px 24px rgb(0 0 0 / 0.28);
+    transition:
+      transform var(--durationM) var(--bezierFastoutSlowin),
+      opacity var(--durationM) ease;
+
+    &:hover,
+    &:focus-visible {
+      @media (--mediaUseMotion) {
+        transform: translate3d(0, -2px, 0);
+      }
+    }
+
+    @media (--mediaMobile) {
+      right: var(--spaceM);
+      bottom: var(--spaceM);
+      padding: var(--spaceS) var(--spaceM);
+    }
+  }
+
+  .icon {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+  }
+
+  .label {
+    white-space: nowrap;
+  }
+}
