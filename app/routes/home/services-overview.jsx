@@ -1,5 +1,6 @@
 import { DecoderText } from '~/components/decoder-text';
 import { Heading } from '~/components/heading';
+import { LazyVideo } from '~/components/lazy-video';
 import { Link } from '~/components/link';
 import { Section } from '~/components/section';
 import { Text } from '~/components/text';
@@ -49,19 +50,7 @@ export const ServicesOverview = () => {
                 style={{ '--delay': `${index * 100}ms` }}
               >
                 <div className={styles.media}>
-                  <video
-                    className={styles.video}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="metadata"
-                    ref={el => {
-                      if (el) el.muted = true;
-                    }}
-                  >
-                    <source src={card.video} type="video/mp4" />
-                  </video>
+                  <LazyVideo className={styles.video} src={card.video} />
                   <span className={styles.scrim} aria-hidden />
                 </div>
                 <div className={styles.content}>
