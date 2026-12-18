@@ -2,6 +2,7 @@ import { Heading } from '~/components/heading';
 import { ScrollFill } from '~/components/scroll-fill';
 import { Text } from '~/components/text';
 import { useUi } from '~/i18n';
+import { isPhone } from '~/utils/play-once';
 import { useEffect, useRef, useState } from 'react';
 import styles from './profile.module.css';
 
@@ -9,7 +10,7 @@ import styles from './profile.module.css';
 const art = ['analyse', 'ontwerp', 'prijs', 'ontwikkeling', 'oplevering', 'continuiteit'];
 
 // How we work, as a row of painted cards. The section stays on screen while
-// you scroll and the row moves sideways. On a phone you swipe it yourself.
+// you scroll and the row moves sideways. On a phone the steps stand below each other.
 export const Profile = ({ id, visible, sectionRef }) => {
   const titleId = `${id}-title`;
   const s = useUi().home.steps;
@@ -27,6 +28,8 @@ export const Profile = ({ id, visible, sectionRef }) => {
     let frame = 0;
     const update = () => {
       frame = 0;
+      // On a phone the steps stand below each other, nothing follows the scroll.
+      if (isPhone()) return;
       const rect = el.getBoundingClientRect();
       const span = rect.height - window.innerHeight;
       if (span <= 0) return;

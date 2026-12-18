@@ -69,6 +69,12 @@
   @media (--mediaUseMotion) {
     animation: drift 26s ease-in-out infinite;
   }
+
+  /* One column: the glow would sit as a blue haze behind the robot. */
+  @media (--mediaTablet) {
+    display: none;
+    animation: none;
+  }
 }
 
 @keyframes drift {
@@ -114,27 +120,13 @@
   }
 
   @media (--mediaMobile) {
-    max-width: 300px;
+    max-width: 280px;
+    margin: -28px 0 -12px;
   }
 }
 
-/* Fades the edge of the film into the panel. A plain layer on top: a mask on
-   a playing film makes a phone redraw it every frame. */
-.robot::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    circle at 50% 50%,
-    transparent 30%,
-    rgb(3 4 5 / 0.15) 45%,
-    rgb(3 4 5 / 0.65) 58%,
-    #030405 70%
-  );
-}
-
-/* The film has green lights. Turned to our own colour. */
+/* Colour and soft edge are part of the film itself, so a phone only has to
+   play it: no filter and no layer on top. */
 .robot video {
   position: absolute;
   inset: 0;
@@ -142,7 +134,6 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: hue-rotate(46deg) saturate(1.15);
 }
 
 .link {

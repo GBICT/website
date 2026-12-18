@@ -53,7 +53,7 @@ export const AiStatement = () => {
           </div>
           <div className={styles.robot} aria-hidden>
             {near && (
-              <video ref={video} src="/agent/agent.mp4" muted loop playsInline preload="auto" />
+              <video ref={video} src="/agent/agent-2.mp4" muted loop playsInline preload="auto" />
             )}
           </div>
         </div>
