@@ -120,7 +120,11 @@ export const UxUiWebDesign = () => {
     <>
       <ProjectContainer>
         <div className={styles.sphere} aria-hidden>
-          <LazyVideo className={styles.sphereVideo} src="/services/particles-hero.mp4" />
+          <LazyVideo
+            eager
+            className={styles.sphereVideo}
+            src="/services/particles-hero.mp4"
+          />
           <span className={styles.sphereScrim} />
         </div>
         <ProjectHeader title={c.title} description={c.description} roles={c.roles} />
