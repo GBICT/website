@@ -419,7 +419,6 @@
   font-size: var(--fontSizeBodyXS);
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  backdrop-filter: blur(4px);
   pointer-events: none;
 }
 
