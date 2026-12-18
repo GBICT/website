@@ -5,16 +5,32 @@ import { useEffect, useRef, useState } from 'react';
 const DURATION = 1600;
 const options = { rootMargin: '0px 0px -10% 0px' };
 
-// A number that counts up from zero to its target the first time it scrolls into
-// view. Used for headline figures.
+// A headline figure that counts up to its target the first time it scrolls into
+// view.
+//
+// The server render and the first client render both show the final number, so
+// search engines and visitors without JavaScript read "12 weeks", not "0 weeks".
+// After hydration the number is reset to zero only when the figure is still off
+// screen, which is where the animation is worth having. A figure that is already
+// in view on load simply stays on its final value.
 export const CountUp = ({ to, prefix = '', suffix = '', className }) => {
   const ref = useRef();
   const active = useInViewport(ref, true, options);
   const reduceMotion = useReducedMotion();
-  const [value, setValue] = useState(0);
+  const [value, setValue] = useState(to);
+  const armed = useRef(false);
 
   useEffect(() => {
-    if (!active) return;
+    if (reduceMotion) return;
+    if (active) return;
+    armed.current = true;
+    setValue(0);
+    // Runs once, right after hydration, before the figure has been scrolled to.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (!active || !armed.current) return;
     if (reduceMotion) {
       setValue(to);
       return;
