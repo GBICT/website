@@ -4,10 +4,10 @@ import { json } from '@remix-run/cloudflare';
 
 export async function loader() {
   const allPosts = await getPosts();
-  const featured = allPosts.filter(post => post.frontmatter.featured)[0];
-  const posts = allPosts.filter(post => featured?.slug !== post.slug);
 
-  return json({ posts, featured });
+  // The featured post is picked per language in the component, because the
+  // Dutch and the English version of a piece each have their own.
+  return json({ posts: allPosts });
 }
 
 export function meta() {

@@ -135,8 +135,15 @@ function SkeletonPost({ index }) {
 }
 
 export function Articles() {
-  const { posts, featured } = useLoaderData();
+  const { posts: allPosts } = useLoaderData();
   const locale = useLocale();
+
+  // An article with a lang only shows in that language, so the Dutch and the
+  // English version of the same piece never sit in the list side by side.
+  const inLocale = post => !post?.frontmatter?.lang || post.frontmatter.lang === locale;
+  const localePosts = allPosts.filter(inLocale);
+  const featured = localePosts.find(post => post.frontmatter.featured) || null;
+  const posts = localePosts.filter(post => post.slug !== featured?.slug);
   const { width } = useWindowSize();
   const singleColumnWidth = 1190;
   const isSingleColumn = width <= singleColumnWidth;
@@ -164,7 +171,7 @@ export function Articles() {
     </div>
   );
 
-  const featuredPost = <ArticlesPost {...featured} />;
+  const featuredPost = featured ? <ArticlesPost {...featured} /> : null;
 
   return (
     <article className={styles.articles}>
