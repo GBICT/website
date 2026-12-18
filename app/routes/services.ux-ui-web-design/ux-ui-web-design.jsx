@@ -1,4 +1,4 @@
-import { Suspense, lazy } from 'react';
+import { LazyVideo } from '~/components/lazy-video';
 import { ServiceFaq } from '~/components/service-faq/service-faq';
 import { faqSchema, getSeo } from '~/seo-data';
 import imageSprLessonBuilderDarkLarge from '~/assets/spr-lesson-builder-dark-large.jpg';
@@ -104,15 +104,6 @@ export const meta = () => {
   });
 };
 
-// The sphere that used to sit behind the homepage hero. It belongs on the
-// design page, where showing what we make is the point, and it keeps the
-// homepage light: three.js no longer loads on the first page people open.
-const DisplacementSphere = lazy(() =>
-  import('~/components/displacement-sphere').then(module => ({
-    default: module.DisplacementSphere,
-  }))
-);
-
 export const UxUiWebDesign = () => {
   const { theme, toggleTheme } = useTheme();
   const isDark = theme === 'dark';
@@ -129,9 +120,8 @@ export const UxUiWebDesign = () => {
     <>
       <ProjectContainer>
         <div className={styles.sphere} aria-hidden>
-          <Suspense>
-            <DisplacementSphere />
-          </Suspense>
+          <LazyVideo className={styles.sphereVideo} src="/services/particles-hero.mp4" />
+          <span className={styles.sphereScrim} />
         </div>
         <ProjectHeader title={c.title} description={c.description} roles={c.roles} />
 
