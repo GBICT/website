@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { isPhone, playOnce } from '~/utils/play-once';
 import styles from './scroll-fill.module.css';
 
 // Text that fills in word by word while it scrolls through the screen. The
@@ -16,6 +17,8 @@ export const ScrollFill = ({ text }) => {
       el.style.setProperty('--p', '1');
       return undefined;
     }
+
+    if (isPhone()) return playOnce(el, 900);
 
     let frame = 0;
     const update = () => {

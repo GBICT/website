@@ -1,5 +1,5 @@
 /* How we work. A tall section with a sticky screen: scrolling down moves the
-   row of cards sideways. On a phone it is a row you swipe. */
+   row of cards sideways. On a phone the steps stand below each other. */
 .wrap {
   --padL: max(var(--spaceOuter), calc((100vw - var(--maxWidthL)) / 2));
   --padR: var(--padL);
@@ -112,15 +112,6 @@
 
   @media (--mediaMobile), (--mediaMobileLS) {
     mask-image: none;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-left: var(--padL);
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
   }
 }
 
@@ -137,11 +128,12 @@
   will-change: transform;
 
   @media (--mediaMobile), (--mediaMobileLS) {
-    --cardW: 74vw;
-    /* On a phone the row is swiped by hand. Kept as one moving layer it is
-       six screens wide, far too much for a phone to hold ready. */
-    will-change: auto;
+    /* On a phone: a list from top to bottom, nothing to swipe. */
+    --cardW: auto;
 
+    will-change: auto;
+    flex-direction: column;
+    width: auto;
     gap: var(--spaceL);
     transform: none;
   }
@@ -155,6 +147,20 @@
   transform: translate3d(0, 28px, 0);
   transition: opacity 0.9s ease calc(var(--i) * 90ms),
     transform 0.9s var(--bezierFastoutSlowin) calc(var(--i) * 90ms);
+
+  @media (--mediaMobile), (--mediaMobileLS) {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    column-gap: var(--spaceM);
+    align-content: start;
+    padding-bottom: var(--spaceL);
+    border-bottom: 1px solid color-mix(in lab, var(--text) 12%, transparent);
+
+    &:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+  }
 }
 
 .wrap[data-visible='true'] .card {
@@ -179,8 +185,9 @@
   transform: translateZ(0);
 
   @media (--mediaMobile), (--mediaMobileLS) {
-    height: 86vw;
-    max-height: 420px;
+    grid-row: 1 / span 2;
+    height: 130px;
+    border-radius: 14px;
   }
 }
 
@@ -214,6 +221,10 @@
   height: 1px;
   margin: var(--spaceL) 0 var(--spaceM);
   background: color-mix(in lab, var(--text) 16%, transparent);
+
+  @media (--mediaMobile), (--mediaMobileLS) {
+    display: none;
+  }
 }
 
 .ruleFill {
@@ -251,6 +262,10 @@
   line-height: 1.6;
   color: var(--textLight);
   transition: color 0.5s ease;
+
+  @media (--mediaMobile), (--mediaMobileLS) {
+    color: var(--textBody);
+  }
 }
 
 .card[data-now='true'] .text {

@@ -107,7 +107,9 @@ export const BusinessAdvisory = () => {
       const vh = window.innerHeight;
       const total = rect.height + vh * 0.5;
       const scrolled = vh * 0.5 - rect.top;
-      setProgress(Math.min(1, Math.max(0, scrolled / total)));
+      // In steps of two percent, so the page is not rebuilt on every frame.
+      const next = Math.round(Math.min(1, Math.max(0, scrolled / total)) * 50) / 50;
+      setProgress(prev => (prev === next ? prev : next));
     };
     const onScroll = () => {
       cancelAnimationFrame(frame);
