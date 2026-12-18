@@ -37,12 +37,16 @@ const sync = () => {
   });
 };
 
-// While the page scrolls the videos hold still, so every frame goes to the
-// scroll itself. They pick up again the moment the page comes to rest.
+// On a large screen the videos hold still while the page scrolls, so every
+// frame goes to the scroll itself. A phone plays one video at most, and
+// stopping and restarting it with every swipe costs more than it saves, so
+// there it simply keeps playing.
 const onScroll = () => {
   if (!scrolling) {
     scrolling = true;
-    inView.forEach((ratio, element) => element.pause?.());
+    if (window.innerWidth >= 700) {
+      inView.forEach((ratio, element) => element.pause?.());
+    }
   }
   clearTimeout(idle);
   idle = setTimeout(() => {
