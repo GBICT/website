@@ -18,6 +18,7 @@ import { Error } from '~/layouts/error';
 import { organizationSchema } from '~/utils/meta';
 import { VisuallyHidden } from '~/components/visually-hidden';
 import { Navbar } from '~/layouts/navbar';
+import { StoryRail } from '~/components/story-rail';
 import { BookCta } from '~/components/book-cta';
 import { Progress } from '~/components/progress';
 import { CookieConsent } from '~/components/cookie-consent/cookie-consent';
@@ -192,6 +193,7 @@ export default function App() {
             Skip to main content
           </VisuallyHidden>
           <Navbar />
+          <StoryRail />
           <main
             id="main-content"
             className={styles.container}

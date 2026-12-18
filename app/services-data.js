@@ -125,7 +125,10 @@ const services = [
   },
   {
     slug: 'rpa-and-bots',
-    title: { en: 'Robotic process automation & bots', nl: 'Robotic process automation & bots' },
+    title: {
+      en: 'Robotic process automation & bots',
+      nl: 'Robotic process automation & bots',
+    },
     statement: {
       en: 'Software that independently carries out the work that runs across your systems.',
       nl: 'Software die zelfstandig het werk uitvoert dat over je systemen heen loopt.',
@@ -288,6 +291,50 @@ const services = [
     },
   },
   {
+    slug: 'ai-agents-op-maat',
+    title: { en: 'AI agents built for your work', nl: 'AI-agents op maat' },
+    statement: {
+      en: 'An agent that does the work, not one that answers questions about it.',
+      nl: 'Een agent die het werk doet, niet een die er vragen over beantwoordt.',
+    },
+    summary: {
+      en: 'Agents built around one job in your business: they read what comes in, decide what should happen, do it in your own systems and hand over to a colleague when it matters.',
+      nl: 'Agents gebouwd rond één taak in je bedrijf: ze lezen wat binnenkomt, bepalen wat er moet gebeuren, doen het in je eigen systemen en geven het door aan een collega waar dat telt.',
+    },
+    body: {
+      en: [
+        'A chatbot answers. An agent acts. That is the whole difference, and it is the difference between a nice demo and a day that gets shorter. An agent picks up a task from beginning to end: it reads the email, the order or the form, looks up what it needs in your systems, decides what should happen, carries it out and writes down what it did. A colleague only steps in where judgement is really needed.',
+        'We build one agent at a time, around a heavy job you can point at. The customer service that has to answer every question with the real order status. The order intake that turns mail, PDF and phone notes into complete orders in your system. The finished work that waits weeks to be checked and invoiced. The planning that is rebuilt by hand every time something changes. Whether you run a webshop, a restaurant group, an installation company or a practice, that is where the office jams.',
+        'Every agent gets limits that you set. What it may decide on its own, what it must put in front of someone first, and where it must stop and ask. It logs every step it takes, so you can check any decision afterwards and see why it went that way. No black box, no agent that quietly does something you never agreed to.',
+        'The agent runs in your own systems, on your own data, and it stays yours. We build it, measure what it actually saves in the first weeks, and tune it on real numbers rather than on a promise. Once one agent earns its keep, the next one is cheaper, because the hard part, getting into your systems safely, is already done.',
+      ],
+      nl: [
+        'Een chatbot antwoordt. Een agent handelt. Dat is het hele verschil, en het is het verschil tussen een leuke demo en een dag die korter wordt. Een agent pakt een taak van begin tot eind op: hij leest de mail, de bestelling of het formulier, zoekt op wat hij nodig heeft in je systemen, bepaalt wat er moet gebeuren, voert het uit en schrijft op wat hij gedaan heeft. Een collega stapt alleen in waar echt een oordeel nodig is.',
+        'We bouwen één agent tegelijk, rond een zware taak die je kunt aanwijzen. De klantenservice die elke vraag moet beantwoorden met de echte orderstatus. De orderintake die van mail, pdf en telefoonnotities complete orders in je systeem maakt. Het afgeronde werk dat weken wacht op controle en facturatie. De planning die bij elke wijziging met de hand opnieuw wordt opgebouwd. Of je nu een webshop, een horecagroep, een installatiebedrijf of een praktijk runt, daar loopt het kantoor vast.',
+        'Elke agent krijgt grenzen die jij bepaalt. Wat hij zelf mag beslissen, wat hij eerst aan iemand moet voorleggen, en waar hij moet stoppen en navragen. Hij legt elke stap vast, zodat je achteraf elke beslissing kunt nakijken en ziet waarom het zo gegaan is. Geen zwarte doos, geen agent die stilletjes iets doet waar je nooit mee akkoord bent gegaan.',
+        'De agent draait in je eigen systemen, op je eigen gegevens, en blijft van jou. Wij bouwen hem, meten in de eerste weken wat hij echt bespaart, en stellen hem bij op echte cijfers in plaats van op een belofte. Zodra één agent zich terugverdient, is de volgende goedkoper, want het moeilijke deel, veilig in je systemen komen, is dan al gedaan.',
+      ],
+    },
+    points: {
+      en: [
+        'Built around one job you can point at, not a general assistant',
+        'You set what it decides alone and what a colleague sees first',
+        'Every step logged, so any decision can be checked afterwards',
+        'Measured on hours saved in the first weeks, not on a promise',
+      ],
+      nl: [
+        'Gebouwd rond één taak die je kunt aanwijzen, geen algemene assistent',
+        'Jij bepaalt wat hij zelf beslist en wat een collega eerst ziet',
+        'Elke stap vastgelegd, zodat elke beslissing achteraf na te kijken is',
+        'Afgerekend op bespaarde uren in de eerste weken, niet op een belofte',
+      ],
+    },
+    closing: {
+      en: 'One job, handled from start to finish, every day, without anybody chasing it.',
+      nl: 'Eén taak, van begin tot eind afgehandeld, elke dag, zonder dat iemand erachteraan zit.',
+    },
+  },
+  {
     slug: 'modernising-systems',
     title: { en: 'Modernising existing systems', nl: 'Bestaande systemen moderniseren' },
     statement: {
@@ -329,7 +376,10 @@ const services = [
   },
   {
     slug: 'system-integration',
-    title: { en: 'System integration & connectivity', nl: 'Systeemintegratie & koppelingen' },
+    title: {
+      en: 'System integration & connectivity',
+      nl: 'Systeemintegratie & koppelingen',
+    },
     statement: {
       en: 'Disconnected systems that do not talk to each other cost you time, oversight and reliability.',
       nl: 'Losse systemen die niet met elkaar praten kosten je tijd, overzicht en betrouwbaarheid.',
@@ -461,7 +511,10 @@ const faqList = [
     },
   },
   {
-    question: { en: 'What happens after delivery?', nl: 'Wat gebeurt er na de oplevering?' },
+    question: {
+      en: 'What happens after delivery?',
+      nl: 'Wat gebeurt er na de oplevering?',
+    },
     answer: {
       en: 'We stay involved, with maintenance, functional management and additional AI features. We build on what we deliver rather than handing it over and disappearing.',
       nl: 'We blijven betrokken, met onderhoud, functioneel beheer en extra AI-functies. We bouwen voort op wat we opleveren in plaats van het over te dragen en te verdwijnen.',
