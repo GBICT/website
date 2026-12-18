@@ -1,0 +1,382 @@
+/* Three stamps that open up, with the loose work sliding out from behind them. Driven by --p, which
+   the component sets from the scroll position (0 = just in view, 1 = centred). */
+.block {
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  padding-top: var(--space4XL);
+  padding-bottom: var(--space4XL);
+  padding-right: var(--spaceOuter);
+  padding-left: var(--spaceOuter);
+
+  @media (--mediaTablet) {
+    padding-right: 80px;
+    padding-left: 160px;
+  }
+
+  @media (--mediaMobile) {
+    padding-right: var(--spaceOuter);
+    padding-left: var(--spaceOuter);
+  }
+
+  @media (--mediaMobile), (--mediaMobileLS) {
+    padding-top: var(--space3XL);
+    padding-bottom: var(--space3XL);
+  }
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--maxWidthL);
+}
+
+.title {
+  max-width: 20ch;
+  margin: 0 auto var(--spaceL);
+  text-align: center;
+}
+
+.text {
+  max-width: 58ch;
+  margin: 0 auto var(--space2XL);
+  text-align: center;
+  color: var(--textLight);
+}
+
+.stage {
+  --p: 0;
+  /* a: the stamps fan out. b: how far the loose items are still tucked in
+     behind the stamps (1 = hidden behind them, 0 = out in the corners). */
+  --a: clamp(0, calc(var(--p) / 0.6), 1);
+  --b: clamp(0, calc(1 - (var(--p) - 0.25) / 0.6), 1);
+  --sw: 216px;
+  --paper: #f4f2ec;
+
+  position: relative;
+  height: 620px;
+  overflow: hidden;
+  border: 1px solid color-mix(in lab, var(--text) 12%, transparent);
+  border-radius: 28px;
+  background: radial-gradient(
+      70% 60% at 50% 55%,
+      color-mix(in lab, var(--accent) 9%, transparent),
+      transparent 70%
+    ),
+    color-mix(in lab, var(--text) 3%, transparent);
+
+  @media (--mediaTablet) {
+    --sw: 168px;
+    height: 540px;
+  }
+
+  @media (--mediaMobile) {
+    --sw: 104px;
+    height: 430px;
+    border-radius: 20px;
+  }
+}
+
+/* --- loose items --- */
+.note {
+  position: absolute;
+  z-index: 1;
+  width: 250px;
+  padding: 16px 18px;
+  border-radius: 3px;
+  color: #16181c;
+  font-size: 13.5px;
+  line-height: 1.45;
+  box-shadow: 0 18px 30px -20px rgb(0 0 0 / 0.7);
+  opacity: calc(1 - var(--b));
+  transform: translate3d(calc(var(--dx) * var(--b)), calc(var(--dy) * var(--b)), 0)
+    rotate(var(--rot)) scale(calc(1 - 0.35 * var(--b)));
+  will-change: transform, opacity;
+
+  & p {
+    margin: 0;
+  }
+
+  & p + p {
+    margin-top: 8px;
+  }
+
+  &[data-kind='chat'] {
+    --rot: -4deg;
+    --dx: 210px;
+    --dy: 150px;
+    top: 34px;
+    left: -6px;
+    background: #dde8fb;
+  }
+
+  &[data-kind='mail'] {
+    --rot: 4deg;
+    --dx: -210px;
+    --dy: 150px;
+    top: 30px;
+    right: -8px;
+    background: #fbf3c6;
+  }
+
+  &[data-kind='bars'] {
+    --rot: 3deg;
+    --dx: 220px;
+    --dy: -150px;
+    bottom: 40px;
+    left: 34px;
+    width: 220px;
+    background: #ffffff;
+  }
+
+  &[data-kind='table'] {
+    --rot: -3deg;
+    --dx: -220px;
+    --dy: -150px;
+    bottom: 18px;
+    right: 10px;
+    width: 270px;
+    background: #fdf8e2;
+  }
+
+  @media (--mediaTablet) {
+    width: 200px;
+    font-size: 12px;
+    padding: 12px 14px;
+
+    &[data-kind='table'] {
+      width: 215px;
+    }
+
+    &[data-kind='bars'] {
+      width: 170px;
+    }
+  }
+
+  @media (--mediaMobile) {
+    width: 150px;
+    font-size: 10.5px;
+    padding: 9px 10px;
+
+    &[data-kind='chat'] {
+      --dx: 90px;
+      --dy: 110px;
+      top: 16px;
+    }
+
+    &[data-kind='mail'] {
+      --dx: -90px;
+      --dy: 110px;
+      top: 14px;
+    }
+
+    &[data-kind='bars'] {
+      --dx: 90px;
+      --dy: -100px;
+      width: 120px;
+      left: 10px;
+      bottom: 18px;
+    }
+
+    &[data-kind='table'] {
+      --dx: -90px;
+      --dy: -100px;
+      width: 165px;
+      right: 6px;
+      bottom: 14px;
+    }
+  }
+}
+
+.chatLine {
+  display: flex;
+  gap: 10px;
+
+  & + & {
+    margin-top: 10px;
+  }
+
+  & strong {
+    display: block;
+    font-weight: var(--fontWeightMedium);
+  }
+}
+
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #2f5fe0;
+  color: #fff;
+  font-size: 10px;
+  font-weight: var(--fontWeightMedium);
+
+  &[data-who='MO'] {
+    background: #3f8f6b;
+  }
+
+  @media (--mediaMobile) {
+    display: none;
+  }
+}
+
+.attach {
+  opacity: 0.65;
+}
+
+.noteTitle {
+  font-weight: var(--fontWeightMedium);
+  margin-bottom: 8px !important;
+}
+
+.bar {
+  display: block;
+  height: 9px;
+  margin-top: 7px;
+  background: repeating-linear-gradient(90deg, #4a9be8 0 9px, transparent 9px 12px);
+
+  &[data-tone='0'] {
+    background: repeating-linear-gradient(90deg, #8a8d93 0 9px, transparent 9px 12px);
+  }
+
+  &[data-tone='2'] {
+    background: repeating-linear-gradient(90deg, #4fbf9a 0 9px, transparent 9px 12px);
+  }
+}
+
+.table {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  border: 1px solid rgb(0 0 0 / 0.14);
+
+  & span {
+    padding: 4px 8px;
+    border-bottom: 1px solid rgb(0 0 0 / 0.1);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.th {
+  font-weight: var(--fontWeightMedium);
+  background: rgb(0 0 0 / 0.06);
+}
+
+/* --- stamps --- */
+.stamps {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform: translate3d(-50%, -50%, 0) scale(calc(0.86 + 0.14 * var(--a)));
+  will-change: transform;
+}
+
+.stamp {
+  flex: none;
+  width: var(--sw);
+  aspect-ratio: 3 / 4;
+  margin: 0 calc(var(--sw) * -0.02);
+  filter: drop-shadow(0 22px 26px rgb(0 0 0 / 0.45));
+  will-change: transform;
+
+  &[data-pos='0'] {
+    z-index: 1;
+    transform: translate3d(calc((1 - var(--a)) * 46%), calc(var(--a) * 5%), 0)
+      rotate(calc(var(--a) * -8deg));
+  }
+
+  &[data-pos='1'] {
+    z-index: 3;
+    transform: translate3d(0, calc(var(--a) * -4%), 0);
+  }
+
+  &[data-pos='2'] {
+    z-index: 2;
+    transform: translate3d(calc((1 - var(--a)) * -46%), calc(var(--a) * 6%), 0)
+      rotate(calc(var(--a) * 8deg));
+  }
+}
+
+.stampLink {
+  --hole: calc(var(--sw) / 18);
+
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: calc(var(--sw) * 0.075);
+  background: var(--paper);
+  color: inherit;
+  text-decoration: none;
+  /* A solid middle plus a ring of punched holes gives the perforated edge. */
+  mask: linear-gradient(#000 0 0) center / calc(100% - var(--hole) * 1.2)
+      calc(100% - var(--hole) * 1.2) no-repeat,
+    radial-gradient(circle calc(var(--hole) * 0.36), #0000 97%, #000)
+      calc(var(--hole) * -0.5) calc(var(--hole) * -0.5) / var(--hole) var(--hole) round;
+  transition: transform var(--durationM) var(--bezierFastoutSlowin);
+}
+
+a.stampLink:hover,
+a.stampLink:focus-visible {
+  transform: translate3d(0, -8px, 0);
+}
+
+.stampFace {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+
+  & svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  &[data-tone='0'] {
+    background: linear-gradient(160deg, oklch(34% 0.09 222), oklch(26% 0.08 232));
+    color: oklch(84% 0.13 205);
+
+    & .stampTitle {
+      color: #fff;
+    }
+  }
+
+  &[data-tone='1'] {
+    background: #e5e6e9;
+    color: oklch(68% 0.16 215);
+
+    & .stampTitle {
+      color: #101114;
+    }
+  }
+
+  &[data-tone='2'] {
+    background: #0b0c0e;
+    color: var(--accent);
+
+    & .stampTitle {
+      color: #fff;
+    }
+  }
+}
+
+.stampTitle {
+  position: relative;
+  z-index: 1;
+  display: block;
+  padding: calc(var(--sw) * 0.07) calc(var(--sw) * 0.08);
+  font-size: calc(var(--sw) * 0.125);
+  font-weight: var(--fontWeightBold);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
