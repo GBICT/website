@@ -287,6 +287,12 @@
   filter: drop-shadow(0 22px 26px rgb(0 0 0 / 0.45));
   will-change: transform;
 
+  /* A soft shadow around a punched edge is the heaviest thing on the page
+     for a phone to draw. There the stamps go without it. */
+  @media (--mediaMobile) {
+    filter: none;
+  }
+
   &[data-pos='0'] {
     z-index: 1;
     transform: translate3d(calc((1 - var(--a)) * 46%), calc(var(--a) * 5%), 0)
