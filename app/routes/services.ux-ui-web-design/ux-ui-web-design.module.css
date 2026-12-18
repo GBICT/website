@@ -5,3 +5,16 @@
     width: 100%;
   }
 }
+
+/* The sphere sits behind the page header, the same way it does on the other
+   service pages. It never catches clicks. */
+.sphere {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  z-index: 0;
+  opacity: 0.75;
+  pointer-events: none;
+}
