@@ -6,8 +6,8 @@
   }
 }
 
-/* The sphere sits behind the page header, the same way it does on the other
-   service pages. It never catches clicks. */
+/* The particle globe from the services page, behind this page's header. It is
+   the same file, so the browser serves it from cache after the first visit. */
 .sphere {
   position: absolute;
   top: 0;
@@ -15,6 +15,23 @@
   right: 0;
   height: 100vh;
   z-index: 0;
-  opacity: 0.75;
+  overflow: hidden;
   pointer-events: none;
+}
+
+.sphereVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+}
+
+.sphereScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in lab, var(--background) 35%, transparent),
+    var(--background)
+  );
 }

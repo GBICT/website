@@ -334,19 +334,3 @@
     opacity: 1;
   }
 }
-
-/* The question box under the hero heading. Fades in with the rest of the
-   intro so it does not pop in after the animation. */
-.ask {
-  margin-top: var(--spaceXL);
-  opacity: 0;
-  transition: opacity var(--durationL) ease var(--durationL);
-
-  &[data-visible='true'] {
-    opacity: 1;
-  }
-
-  @media (--mediaMobile) {
-    margin-top: var(--spaceL);
-  }
-}
