@@ -5,9 +5,15 @@ import { classes } from '~/utils/style';
 // byte before that. Four autoplaying videos on one page was enough to make
 // the whole site stutter: every one of them was being downloaded and decoded
 // at the same time, next to the WebGL sphere.
-export const LazyVideo = ({ src, className, poster, ...props }) => {
+export const LazyVideo = ({ src, className, poster, eager, ...props }) => {
   const ref = useRef();
   const [load, setLoad] = useState(false);
+
+  // A hero video is on screen from the first paint, so waiting for the
+  // observer would show an empty box for a moment.
+  useEffect(() => {
+    if (eager) setLoad(true);
+  }, [eager]);
 
   useEffect(() => {
     const element = ref.current;
@@ -42,7 +48,7 @@ export const LazyVideo = ({ src, className, poster, ...props }) => {
       muted
       playsInline
       poster={poster}
-      preload="none"
+      preload={eager ? 'metadata' : 'none'}
       {...props}
     >
       {load && <source src={src} type="video/mp4" />}
