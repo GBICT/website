@@ -1,0 +1,16 @@
+.fill {
+  --p: 0;
+}
+
+.word {
+  opacity: clamp(0.2, calc(var(--p) * (var(--n) + 2) - var(--i)), 1);
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
