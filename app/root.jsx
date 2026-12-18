@@ -18,6 +18,7 @@ import { Error } from '~/layouts/error';
 import { organizationSchema } from '~/utils/meta';
 import { VisuallyHidden } from '~/components/visually-hidden';
 import { Navbar } from '~/layouts/navbar';
+import { BookCta } from '~/components/book-cta';
 import { Progress } from '~/components/progress';
 import { CookieConsent } from '~/components/cookie-consent/cookie-consent';
 import { detectLocale } from '~/i18n';
@@ -196,6 +197,7 @@ export default function App() {
           >
             <Outlet />
           </main>
+          <BookCta />
           <CookieConsent />
         </ThemeProvider>
         <ScrollRestoration />
