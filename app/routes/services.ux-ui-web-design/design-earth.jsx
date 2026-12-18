@@ -6,7 +6,7 @@ import {
   ProjectSectionText,
   ProjectTextRow,
 } from '~/layouts/project';
-import { useInViewport } from '~/hooks';
+import { useInViewport, useScrollRest } from '~/hooks';
 import { useLocale } from '~/i18n';
 import { Suspense, lazy, useMemo, useRef } from 'react';
 import styles from './ux-ui-web-design.module.css';
@@ -55,7 +55,10 @@ const nearOptions = { rootMargin: '900px 0px' };
 export const DesignEarth = () => {
   const c = copy[useLocale()] || copy.nl;
   const ref = useRef();
-  const near = useInViewport(ref, true, nearOptions);
+  const close = useInViewport(ref, true, nearOptions);
+  // Building the globe takes a phone a moment. That happens while the page
+  // stands still, never in the middle of a scroll.
+  const near = useScrollRest(close, 250);
   const labels = useMemo(
     () =>
       [0.75, 0.55, 0.35].map((y, index) => ({
