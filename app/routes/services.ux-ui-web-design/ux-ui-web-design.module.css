@@ -35,3 +35,8 @@
     var(--background)
   );
 }
+
+/* Room for the globe before it is loaded, so the page does not jump. */
+.earthWrap {
+  min-height: 100vh;
+}

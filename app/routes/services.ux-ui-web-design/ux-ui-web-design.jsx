@@ -1,3 +1,5 @@
+import { DesignEarth } from './design-earth';
+import { ServiceBlocks } from '~/components/service-blocks';
 import { LazyVideo } from '~/components/lazy-video';
 import { ServiceFaq } from '~/components/service-faq/service-faq';
 import { faqSchema, getSeo } from '~/seo-data';
@@ -257,6 +259,8 @@ export const UxUiWebDesign = () => {
         </ProjectSection>
       </ProjectContainer>
       <ServiceFaq faqs={getSeo('ux-ui-web-design', locale).faqs} />
+      <DesignEarth />
+      <ServiceBlocks slug={'ux-ui-web-design'} />
       <Footer />
     </>
   );
