@@ -1,32 +1,21 @@
-import { forwardRef, useId } from 'react';
+import { forwardRef } from 'react';
 import { classes } from '~/utils/style';
 import styles from './monogram.module.css';
 
+// The GBICT mark in the navigation bar. It replaced the template's drawn
+// monogram, which was not our logo. The mark carries its own colours, so it
+// stays the same in the light and dark theme.
 export const Monogram = forwardRef(({ highlight, className, ...props }, ref) => {
-  const id = useId();
-  const clipId = `${id}monogram-clip`;
-
   return (
-    <svg
+    <img
+      src="/gbict-logo.png"
+      alt=""
       aria-hidden
+      width="40"
+      height="40"
       className={classes(styles.monogram, className)}
-      width="48"
-      height="29"
-      viewBox="0 0 48 29"
       ref={ref}
       {...props}
-    >
-      <defs>
-        <clipPath id={clipId}>
-          <path d="M10 10 L25 70 L40 10" />
-        </clipPath>
-      </defs>
-      <rect clipPath={`url(#${clipId})`} width="100%" height="100%" />
-      {highlight && (
-        <g clipPath={`url(#${clipId})`}>
-          <rect className={styles.highlight} width="100%" height="100%" />
-        </g>
-      )}
-    </svg>
+    />
   );
 });
