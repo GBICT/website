@@ -1,8 +1,6 @@
+import { Suspense, lazy } from 'react';
 import { ServiceFaq } from '~/components/service-faq/service-faq';
 import { faqSchema, getSeo } from '~/seo-data';
-import backgroundSprLarge from '~/assets/spr-background-large.jpg';
-import backgroundSprPlaceholder from '~/assets/spr-background-placeholder.jpg';
-import backgroundSpr from '~/assets/spr-background.jpg';
 import imageSprLessonBuilderDarkLarge from '~/assets/spr-lesson-builder-dark-large.jpg';
 import imageSprLessonBuilderDarkPlaceholder from '~/assets/spr-lesson-builder-dark-placeholder.jpg';
 import imageSprLessonBuilderDark from '~/assets/spr-lesson-builder-dark.jpg';
@@ -30,7 +28,6 @@ import { Link } from '~/components/link';
 import { SegmentedControl, SegmentedControlOption } from '~/components/segmented-control';
 import { useTheme } from '~/components/theme-provider';
 import {
-  ProjectBackground,
   ProjectContainer,
   ProjectHeader,
   ProjectImage,
@@ -107,6 +104,15 @@ export const meta = () => {
   });
 };
 
+// The sphere that used to sit behind the homepage hero. It belongs on the
+// design page, where showing what we make is the point, and it keeps the
+// homepage light: three.js no longer loads on the first page people open.
+const DisplacementSphere = lazy(() =>
+  import('~/components/displacement-sphere').then(module => ({
+    default: module.DisplacementSphere,
+  }))
+);
+
 export const UxUiWebDesign = () => {
   const { theme, toggleTheme } = useTheme();
   const isDark = theme === 'dark';
@@ -122,12 +128,11 @@ export const UxUiWebDesign = () => {
   return (
     <>
       <ProjectContainer>
-        <ProjectBackground
-          opacity={isDark ? 0.5 : 0.8}
-          src={backgroundSpr}
-          srcSet={`${backgroundSpr} 1080w, ${backgroundSprLarge} 2160w`}
-          placeholder={backgroundSprPlaceholder}
-        />
+        <div className={styles.sphere} aria-hidden>
+          <Suspense>
+            <DisplacementSphere />
+          </Suspense>
+        </div>
         <ProjectHeader title={c.title} description={c.description} roles={c.roles} />
 
         <ProjectSection padding="top">

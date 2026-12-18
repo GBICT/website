@@ -89,12 +89,14 @@ export const ContactFields = ({ errors }) => {
   // a few seconds of loading, which is how most spam bots behave.
   const [startedAt, setStartedAt] = useState('');
   useEffect(() => setStartedAt(String(Date.now())), []);
-  const message = useFormInput('');
   const t = useUi().contactPage.form;
   // The booking buttons on the advice page link to /contact?dienst=advies, so
   // the advice option arrives already ticked.
   const [searchParams] = useSearchParams();
   const wantsAdvice = searchParams.get('dienst') === 'advies';
+  // The question box in the homepage hero links to /contact?vraag=..., so what
+  // someone typed there is already in the message field when they arrive.
+  const message = useFormInput((searchParams.get('vraag') || '').slice(0, 4096));
 
   return (
     <div className={styles.fields}>

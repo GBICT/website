@@ -20,7 +20,7 @@ import { media } from '~/utils/style';
 import styles from './service-detail.module.css';
 
 const DisplacementSphere = lazy(() =>
-  import('~/routes/home/displacement-sphere').then(module => ({
+  import('~/components/displacement-sphere').then(module => ({
     default: module.DisplacementSphere,
   }))
 );

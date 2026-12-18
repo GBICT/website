@@ -17,7 +17,7 @@ import styles from './modernising.module.css';
 const SLUG = 'modernising-systems';
 
 const DisplacementSphere = lazy(() =>
-  import('~/routes/home/displacement-sphere').then(module => ({
+  import('~/components/displacement-sphere').then(module => ({
     default: module.DisplacementSphere,
   }))
 );

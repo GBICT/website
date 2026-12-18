@@ -19,7 +19,7 @@ import styles from './custom-software.module.css';
 const SLUG = 'custom-software';
 
 const DisplacementSphere = lazy(() =>
-  import('~/routes/home/displacement-sphere').then(module => ({
+  import('~/components/displacement-sphere').then(module => ({
     default: module.DisplacementSphere,
   }))
 );

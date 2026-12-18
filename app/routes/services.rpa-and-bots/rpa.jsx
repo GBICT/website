@@ -18,7 +18,7 @@ import styles from './rpa.module.css';
 const SLUG = 'rpa-and-bots';
 
 const DisplacementSphere = lazy(() =>
-  import('~/routes/home/displacement-sphere').then(module => ({
+  import('~/components/displacement-sphere').then(module => ({
     default: module.DisplacementSphere,
   }))
 );

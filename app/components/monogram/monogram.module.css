@@ -1,21 +1,30 @@
 @layer components {
   .monogram {
-    display: block;
-    width: 40px;
-    height: 40px;
-    transition: transform var(--durationM) var(--bezierFastoutSlowin),
-      opacity var(--durationM) ease;
+    fill: var(--textTitle);
+    transition: fill var(--durationL) ease;
+  }
 
-    @media (--mediaMobile) {
-      width: 34px;
-      height: 34px;
+  .highlight {
+    fill: var(--accent);
+    opacity: 0;
+    transform: scale3d(1, 0, 1);
+    transform-origin: top;
+    transition: opacity 0.1s ease var(--durationM);
+
+    @media (--mediaUseMotion) {
+      transition: transform var(--durationM) var(--bezierFastoutSlowin),
+        opacity 0.1s ease var(--durationM);
     }
 
-    :is(a:hover) & {
-      opacity: 0.85;
+    :is(a:hover, .monogram:hover) & {
+      opacity: 1;
+      transform: scale3d(1, 1, 1);
+      transform-origin: bottom;
+      transition: opacity 0.1s ease;
 
       @media (--mediaUseMotion) {
-        transform: scale3d(1.06, 1.06, 1);
+        transition: transform var(--durationM) var(--bezierFastoutSlowin),
+          opacity 0.1s ease;
       }
     }
   }

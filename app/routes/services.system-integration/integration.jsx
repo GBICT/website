@@ -17,7 +17,7 @@ import styles from './integration.module.css';
 const SLUG = 'system-integration';
 
 const DisplacementSphere = lazy(() =>
-  import('~/routes/home/displacement-sphere').then(module => ({
+  import('~/components/displacement-sphere').then(module => ({
     default: module.DisplacementSphere,
   }))
 );

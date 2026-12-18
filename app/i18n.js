@@ -18,6 +18,17 @@ export function useLocale() {
 const dict = {
   en: {
     nav: { details: 'How we work', articles: 'Articles', services: 'Services', contact: 'Contact' },
+    cta: {
+      book: 'Book a call',
+      bookShort: 'Book a call',
+      askTitle: 'What would you like to improve?',
+      askPlaceholder: 'Our quotes still go out by hand and we lose track of them.',
+      askHint: 'Tell us in your own words. You get an answer within one working day.',
+      askSubmit: 'Send',
+      chip1: 'Quotes and invoicing',
+      chip2: 'Planning and work orders',
+      chip3: 'Linking systems',
+    },
     langLabel: { nl: 'Nederlands', en: 'English' },
     common: {
       learnMore: 'Learn more',
@@ -113,6 +124,17 @@ const dict = {
   },
   nl: {
     nav: { details: 'Onze werkwijze', articles: 'Artikelen', services: 'Diensten', contact: 'Contact' },
+    cta: {
+      book: 'Plan een gesprek',
+      bookShort: 'Plan gesprek',
+      askTitle: 'Wat wil je beter krijgen?',
+      askPlaceholder: 'Onze offertes gaan nog met de hand de deur uit en we raken ze kwijt.',
+      askHint: 'Zeg het in je eigen woorden. Je hebt binnen één werkdag antwoord.',
+      askSubmit: 'Versturen',
+      chip1: 'Offertes en facturen',
+      chip2: 'Planning en werkbonnen',
+      chip3: 'Systemen koppelen',
+    },
     langLabel: { nl: 'Nederlands', en: 'English' },
     common: {
       learnMore: 'Meer info',
