@@ -271,3 +271,69 @@
 .card[data-now='true'] .text {
   color: var(--textBody);
 }
+
+/* Phone, upright: the section stays on screen while you scroll and the steps
+   come in one by one, from right to left. Each step slides in as one movement
+   of its own, so it never runs behind the finger. */
+@media (--mediaMobile) {
+  .wrap {
+    height: calc(100svh + var(--count) * 42svh);
+  }
+
+  .sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    justify-content: flex-start;
+    padding: calc(var(--spaceOuter) + var(--space3XL)) 0 var(--spaceXL);
+  }
+
+  .viewport {
+    overflow: hidden;
+  }
+
+  .track {
+    --cardW: calc(100vw - var(--padL) - var(--padR));
+
+    flex-direction: row;
+    width: max-content;
+    gap: var(--padR);
+    transform: translate3d(
+      calc(var(--step, 0) * (var(--cardW) + var(--padR)) * -1),
+      0,
+      0
+    );
+    transition: transform 0.7s var(--bezierFastoutSlowin);
+  }
+
+  .card {
+    display: block;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .art {
+    height: clamp(150px, 32svh, 300px);
+    border-radius: 18px;
+  }
+
+  .rule {
+    display: block;
+  }
+
+  .ruleFill {
+    transform: scaleX(0);
+    transition: transform 0.7s ease 0.2s;
+  }
+
+  .card[data-now='true'] .ruleFill {
+    transform: scaleX(1);
+  }
+}
+
+@media (--mediaMobile) and (--mediaReduceMotion) {
+  .track,
+  .ruleFill {
+    transition: none;
+  }
+}
