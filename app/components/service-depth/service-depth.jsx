@@ -1,3 +1,5 @@
+import { CompareScene } from '~/components/compare-scene';
+import { CompareShift } from '~/components/compare-shift';
 import { Heading } from '~/components/heading';
 import { Section } from '~/components/section';
 import { Text } from '~/components/text';
@@ -26,7 +28,7 @@ const labels = {
 // The depth blocks under a service page: the before and after, what people
 // actually use it for, how we build it, and what to watch out for. Same data
 // shape for every service, so one page reads like the next.
-export const ServiceDepth = ({ depth }) => {
+export const ServiceDepth = ({ depth, scene }) => {
   const l = labels[useLocale()] || labels.nl;
   if (!depth) return null;
 
@@ -46,32 +48,11 @@ export const ServiceDepth = ({ depth }) => {
             <Text size="l" as="p" className={styles.lead}>
               {compare.lead}
             </Text>
-            <div className={styles.columns}>
-              <div className={styles.column} data-tone="before">
-                <Heading level={5} as="h3" className={styles.columnTitle}>
-                  {l.today}
-                </Heading>
-                <ul className={styles.list}>
-                  {compare.before.map(item => (
-                    <li key={item} className={styles.listItem}>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className={styles.column} data-tone="after">
-                <Heading level={5} as="h3" className={styles.columnTitle}>
-                  {l.after}
-                </Heading>
-                <ul className={styles.list}>
-                  {compare.after.map(item => (
-                    <li key={item} className={styles.listItem}>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+            {scene ? (
+              <CompareScene compare={compare} labels={l} />
+            ) : (
+              <CompareShift compare={compare} labels={l} />
+            )}
           </div>
         </Section>
       )}
