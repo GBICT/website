@@ -19,7 +19,7 @@ import styles from './crm.module.css';
 const SLUG = 'crm-and-business-systems';
 
 const DisplacementSphere = lazy(() =>
-  import('~/routes/home/displacement-sphere').then(module => ({
+  import('~/components/displacement-sphere').then(module => ({
     default: module.DisplacementSphere,
   }))
 );
