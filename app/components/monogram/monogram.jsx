@@ -2,7 +2,7 @@ import { forwardRef } from 'react';
 import { classes } from '~/utils/style';
 import styles from './monogram.module.css';
 
-// The GBICT mark itself, as supplied. Kept as a plain image so the shape and
+// The GBICT mark itself, as supplied, kept as a plain image so the shape and
 // the gradient stay exactly as they were designed, at every size.
 export const Monogram = forwardRef(({ highlight, className, ...props }, ref) => {
   return (

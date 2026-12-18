@@ -4,21 +4,16 @@
     width: 36px;
     height: 36px;
     object-fit: contain;
-    transition:
-      transform var(--durationM) var(--bezierFastoutSlowin),
-      opacity var(--durationM) ease;
+    transition: opacity var(--durationM) ease, transform var(--durationM) ease;
 
-    @media (--mediaMobile) {
+    @media (max-width: 696px) {
       width: 32px;
       height: 32px;
     }
 
     :is(a:hover) & {
       opacity: 0.85;
-
-      @media (--mediaUseMotion) {
-        transform: scale3d(1.06, 1.06, 1);
-      }
+      transform: scale3d(1.06, 1.06, 1);
     }
   }
 }
