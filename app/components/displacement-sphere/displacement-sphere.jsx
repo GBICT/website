@@ -88,7 +88,9 @@ export const DisplacementSphere = props => {
     };
 
     startTransition(() => {
-      geometry.current = new SphereGeometry(32, 128, 128);
+      // A phone gets a lighter mesh: a quarter of the vertices, same look.
+      const segments = window.innerWidth < 700 ? 64 : 128;
+      geometry.current = new SphereGeometry(32, segments, segments);
       sphere.current = new Mesh(geometry.current, material.current);
       sphere.current.position.z = 0;
       sphere.current.modifier = Math.random();
@@ -168,8 +170,17 @@ export const DisplacementSphere = props => {
     if (!renderer.current) return;
     let animation;
 
+    // On a phone the sphere draws every other frame. It moves slowly, so the
+    // eye does not see the difference, and scrolling keeps its frames.
+    const half = window.innerWidth < 700;
+    let skip = false;
+
     const animate = () => {
       animation = requestAnimationFrame(animate);
+      if (half) {
+        skip = !skip;
+        if (skip) return;
+      }
 
       if (uniforms.current !== undefined) {
         uniforms.current.time.value = 0.00005 * (Date.now() - start.current);
