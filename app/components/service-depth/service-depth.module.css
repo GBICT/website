@@ -1,0 +1,208 @@
+/* Depth blocks under a service page. Same rhythm as the FAQ block. */
+.block {
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  padding-top: var(--space4XL);
+  padding-bottom: var(--space4XL);
+  padding-right: var(--spaceOuter);
+  padding-left: var(--spaceOuter);
+
+  @media (--mediaTablet) {
+    padding-right: 80px;
+    padding-left: 160px;
+  }
+
+  @media (--mediaMobile) {
+    padding-right: var(--spaceOuter);
+    padding-left: var(--spaceOuter);
+  }
+
+  @media (--mediaMobile), (--mediaMobileLS) {
+    padding-top: var(--space3XL);
+    padding-bottom: var(--space3XL);
+  }
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--maxWidthL);
+}
+
+.label {
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--spaceS);
+}
+
+.title {
+  max-width: 24ch;
+  margin-bottom: var(--spaceL);
+}
+
+.lead {
+  max-width: 62ch;
+  color: var(--textLight);
+  margin-bottom: var(--space2XL);
+}
+
+/* --- before and after --- */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spaceXL);
+
+  @media (--mediaMobile) {
+    grid-template-columns: 1fr;
+    gap: var(--spaceL);
+  }
+}
+
+.column {
+  padding: var(--spaceXL);
+  border: 1px solid color-mix(in lab, var(--text) 14%, transparent);
+  border-radius: 4px;
+
+  &[data-tone='after'] {
+    border-color: color-mix(in lab, var(--accent) 45%, transparent);
+    background: color-mix(in lab, var(--accent) 5%, transparent);
+  }
+
+  @media (--mediaMobile) {
+    padding: var(--spaceL);
+  }
+}
+
+.columnTitle {
+  margin-bottom: var(--spaceM);
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spaceS);
+}
+
+.listItem {
+  position: relative;
+  padding-left: var(--spaceL);
+  color: var(--textLight);
+  font-size: var(--fontSizeBodyS);
+  line-height: 1.6;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 7px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+  }
+}
+
+.column[data-tone='after'] .listItem::before {
+  background: var(--accent);
+  opacity: 1;
+}
+
+/* --- what you use it for --- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spaceXL);
+
+  @media (--mediaMobile) {
+    grid-template-columns: 1fr;
+    gap: var(--spaceL);
+  }
+}
+
+.card {
+  padding-top: var(--spaceL);
+  border-top: 1px solid color-mix(in lab, var(--text) 16%, transparent);
+}
+
+.cardTitle {
+  margin-bottom: var(--spaceXS);
+}
+
+.cardText {
+  color: var(--textLight);
+  line-height: 1.6;
+}
+
+/* --- how we build it --- */
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: var(--spaceL);
+  padding-top: var(--spaceL);
+  padding-bottom: var(--spaceL);
+  border-top: 1px solid color-mix(in lab, var(--text) 14%, transparent);
+
+  @media (--mediaMobile) {
+    grid-template-columns: 1fr;
+    gap: var(--spaceXS);
+  }
+}
+
+.stepNum {
+  font-size: var(--fontSizeH4);
+  font-weight: var(--fontWeightBold);
+  color: color-mix(in lab, var(--text) 35%, transparent);
+  line-height: 1;
+}
+
+.stepTitle {
+  margin-bottom: var(--spaceXS);
+}
+
+.stepText {
+  color: var(--textLight);
+  line-height: 1.6;
+  max-width: 62ch;
+}
+
+/* --- worth knowing --- */
+.notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spaceXL);
+
+  @media (--mediaTablet) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (--mediaMobile) {
+    grid-template-columns: 1fr;
+    gap: var(--spaceL);
+  }
+}
+
+.note {
+  padding-top: var(--spaceM);
+  border-top: 1px solid color-mix(in lab, var(--accent) 50%, transparent);
+}
+
+.noteTitle {
+  margin-bottom: var(--spaceXS);
+}
+
+.noteText {
+  color: var(--textLight);
+  line-height: 1.6;
+}

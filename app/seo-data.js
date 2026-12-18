@@ -180,6 +180,43 @@ const seo = {
       },
     ],
   },
+  'ai-scan-en-roadmap': {
+    title: { en: 'AI scan and roadmap for your business', nl: 'AI-scan en roadmap voor je bedrijf' },
+    description: {
+      en: 'A short, fixed price scan of your processes that shows where AI earns money in your business, what each step costs and returns, and in which order to do it.',
+      nl: 'Een kort traject met vaste prijs dat je processen langsgaat en laat zien waar AI in jouw bedrijf geld oplevert, wat elke stap kost en oplevert, en in welke volgorde.',
+    },
+    faqs: [
+      {
+        q: { en: 'What do I get from an AI scan?', nl: 'Wat krijg ik uit een AI-scan?' },
+        a: {
+          en: 'A roadmap: every place in your work where AI pays off, with what it costs to build, what it saves per month and how long before it has paid for itself, sorted by the strongest return. Plus the places where the answer is no, and why.',
+          nl: 'Een roadmap: elke plek in je werk waar AI zich terugverdient, met wat het kost om te bouwen, wat het per maand bespaart en hoe lang het duurt voor het eruit is, gesorteerd op wat het snelst oplevert. Plus de plekken waar het antwoord nee is, en waarom.',
+        },
+      },
+      {
+        q: { en: 'How long does an AI scan take?', nl: 'Hoe lang duurt een AI-scan?' },
+        a: {
+          en: 'A few weeks, with a fixed end date agreed up front. Most of your time goes into the sessions with the people who do the work, which is where the numbers come from.',
+          nl: 'Een paar weken, met een einddatum die vooraf vastligt. De meeste tijd van jouw kant gaat in de sessies met de mensen die het werk doen, want daar komen de cijfers vandaan.',
+        },
+      },
+      {
+        q: { en: 'Do I have to build it with you afterwards?', nl: 'Moet ik het daarna bij jullie laten bouwen?' },
+        a: {
+          en: 'No. The result is yours and you can take it to any supplier, or carry it out yourself. If you want us to build the first step we already know your business, but that is never a condition of the scan.',
+          nl: 'Nee. Het resultaat is van jou en je kunt ermee naar elke leverancier, of het zelf uitvoeren. Wil je dat wij de eerste stap bouwen, dan kennen we je bedrijf al, maar dat is nooit een voorwaarde van de scan.',
+        },
+      },
+      {
+        q: { en: 'Is my business big enough for this?', nl: 'Is mijn bedrijf hier groot genoeg voor?' },
+        a: {
+          en: 'If the same work comes back every week and it costs people hours, there is something to measure. That is true from about ten people upwards, and it does not depend on the sector.',
+          nl: 'Als hetzelfde werk elke week terugkomt en mensen daar uren aan kwijt zijn, valt er iets te meten. Dat geldt vanaf ongeveer tien man, en het hangt niet van de sector af.',
+        },
+      },
+    ],
+  },
   'modernising-systems': {
     title: { en: 'Modernising outdated software', nl: 'Verouderde software moderniseren of vervangen' },
     description: {
