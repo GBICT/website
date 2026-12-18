@@ -18,7 +18,7 @@ import styles from './ai-assistants.module.css';
 const SLUG = 'ai-assistants';
 
 const DisplacementSphere = lazy(() =>
-  import('~/routes/home/displacement-sphere').then(module => ({
+  import('~/components/displacement-sphere').then(module => ({
     default: module.DisplacementSphere,
   }))
 );
