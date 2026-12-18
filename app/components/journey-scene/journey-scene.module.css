@@ -1,0 +1,220 @@
+/* A tall section with a sticky screen inside it. The height decides how much
+   scrolling each item gets. On a phone it becomes a plain list. */
+.wrap {
+  position: relative;
+  width: 100vw;
+  height: calc(100vh + var(--count) * 34vh);
+
+  @media (--mediaMobile), (--mediaMobileLS) {
+    height: auto;
+  }
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-right: var(--spaceOuter);
+  padding-left: var(--spaceOuter);
+
+  @media (--mediaTablet) {
+    padding-right: 80px;
+    padding-left: 160px;
+  }
+
+  @media (--mediaMobile), (--mediaMobileLS) {
+    position: static;
+    height: auto;
+    display: block;
+    padding: var(--space3XL) var(--spaceOuter);
+  }
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--maxWidthL);
+}
+
+.label {
+  color: var(--accentText);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--spaceS);
+}
+
+.title {
+  max-width: 22ch;
+  margin-bottom: var(--spaceM);
+}
+
+.lead {
+  max-width: 58ch;
+  color: var(--textLight);
+  margin-bottom: var(--spaceXL);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: max-content minmax(60px, 220px) minmax(0, 1fr);
+  align-items: start;
+
+  @media (--mediaMobile), (--mediaMobileLS) {
+    display: block;
+  }
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  height: var(--row);
+  display: flex;
+  align-items: center;
+
+  @media (--mediaMobile), (--mediaMobileLS) {
+    height: auto;
+    display: block;
+    padding: var(--spaceM) 0;
+    border-top: 1px solid color-mix(in lab, var(--text) 12%, transparent);
+  }
+}
+
+.name {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0 var(--spaceM) 0 0;
+  font: inherit;
+  font-size: clamp(1.5rem, 2.6vw, 2.4rem);
+  font-weight: var(--fontWeightMedium);
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: color-mix(in lab, var(--text) 26%, transparent);
+  cursor: pointer;
+  text-align: left;
+  transition: color var(--durationM) ease;
+
+  &:hover {
+    color: color-mix(in lab, var(--text) 55%, transparent);
+  }
+
+  @media (--mediaMobile), (--mediaMobileLS) {
+    font-size: var(--fontSizeBodyL);
+    color: var(--textTitle);
+    cursor: default;
+    pointer-events: none;
+  }
+}
+
+.item[data-active='true'] .name {
+  color: var(--textTitle);
+}
+
+.inlineText {
+  display: none;
+  margin: var(--spaceS) 0 0;
+  font-size: var(--fontSizeBodyS);
+  line-height: 1.6;
+  color: var(--textLight);
+
+  @media (--mediaMobile), (--mediaMobileLS) {
+    display: block;
+  }
+}
+
+.lines {
+  width: 100%;
+  height: calc(var(--count) * var(--row));
+  overflow: visible;
+
+  @media (--mediaMobile), (--mediaMobileLS) {
+    display: none;
+  }
+}
+
+.path {
+  fill: none;
+  stroke: color-mix(in lab, var(--text) 14%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 0.012 0.018;
+
+  &[data-active='true'] {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    animation: journey-draw 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes journey-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.panel {
+  padding-left: var(--spaceL);
+  padding-top: calc(var(--row) / 2 - 12px);
+
+  @media (--mediaMobile), (--mediaMobileLS) {
+    display: none;
+  }
+}
+
+.count {
+  margin: 0 0 var(--spaceS);
+  font-size: var(--fontSizeBodyXS);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  color: var(--accentText);
+
+  & span {
+    color: var(--textLight);
+  }
+}
+
+.texts {
+  position: relative;
+  min-height: 12em;
+}
+
+.panelText {
+  position: absolute;
+  inset: 0 0 auto;
+  margin: 0;
+  max-width: 44ch;
+  font-size: var(--fontSizeBodyL);
+  line-height: 1.6;
+  color: var(--textBody);
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition: opacity 350ms ease, transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+
+  &[data-active='true'] {
+    opacity: 1;
+    transform: none;
+    transition-delay: 120ms;
+  }
+}
+
+@media (--mediaReduceMotion) {
+  .path[data-active='true'] {
+    animation: none;
+  }
+
+  .panelText {
+    transition: none;
+  }
+}
