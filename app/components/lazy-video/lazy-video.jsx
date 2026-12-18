@@ -122,7 +122,9 @@ export const LazyVideo = ({ src, className, poster, eager, ...props }) => {
       loop
       muted
       playsInline
-      poster={poster}
+      // A still of the first frame stands in until the film is there, so the
+      // box is never black.
+      poster={poster ?? (src?.startsWith('/') ? src.replace(/\.mp4$/, '.jpg') : undefined)}
       preload={eager ? 'metadata' : 'none'}
       onLoadedData={sync}
       {...props}
