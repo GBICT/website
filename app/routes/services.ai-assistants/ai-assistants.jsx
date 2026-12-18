@@ -1,3 +1,4 @@
+import { ServiceBlocks } from '~/components/service-blocks';
 import { ServiceDepth } from '~/components/service-depth';
 import { ServiceFaq } from '~/components/service-faq/service-faq';
 import { faqSchema, getSeo } from '~/seo-data';
@@ -326,6 +327,8 @@ export const AiAssistants = () => {
       </Section>
 
       <ServiceDepth depth={c.depth} />
+
+      <ServiceBlocks slug={SLUG} />
 
       <ServiceFaq faqs={getSeo(SLUG, locale).faqs} />
 
