@@ -1,7 +1,7 @@
 import config from '~/config.json';
 
 const { name, url } = config;
-const defaultOgImage = `${url}/deelplaatje-gbict.png`;
+const defaultOgImage = `${url}/deelplaatje-gbict-2.png`;
 
 export const organizationSchema = {
   '@context': 'https://schema.org',
@@ -55,8 +55,8 @@ export function baseMeta({
     { name: 'author', content: name },
     { property: 'og:image', content: ogImage },
     { property: 'og:image:alt', content: name },
-    { property: 'og:image:width', content: '1280' },
-    { property: 'og:image:height', content: '800' },
+    { property: 'og:image:width', content: '1200' },
+    { property: 'og:image:height', content: '630' },
     { property: 'og:title', content: titleText },
     { property: 'og:site_name', content: name },
     { property: 'og:type', content: 'website' },
