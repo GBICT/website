@@ -4,9 +4,7 @@ import { classes } from '~/utils/style';
 // Every video on the page that is in view, with how much of it is visible.
 const inView = new Map();
 
-// Decoding video is the heaviest thing a page does while scrolling. A phone
-// plays one video at a time, the one that is most in view. A larger screen
-// plays every video that is at least a third visible.
+// Every film that is in view plays, on a phone and on a larger screen.
 let scrolling = false;
 let idle = 0;
 let listening = false;
@@ -20,19 +18,11 @@ const flush = () => {
 };
 
 const sync = () => {
-  if (scrolling) return;
-  const single = window.innerWidth < 700;
-  let best = null;
-  let bestRatio = 0;
+  // A phone keeps its films running, also in the middle of a swipe.
+  if (scrolling && window.innerWidth >= 700) return;
+  // Every film that is at least a fifth in view plays, all at the same time.
   inView.forEach((ratio, element) => {
-    if (ratio > bestRatio) {
-      best = element;
-      bestRatio = ratio;
-    }
-  });
-  inView.forEach((ratio, element) => {
-    const play = single ? element === best && ratio > 0.3 : ratio > 0.3;
-    if (play) element.play?.().catch(() => {});
+    if (ratio > 0.2) element.play?.().catch(() => {});
     else element.pause?.();
   });
 };
@@ -76,13 +66,13 @@ export const LazyVideo = ({ src, className, poster, eager, ...props }) => {
     const loader = new IntersectionObserver(
       entries => {
         if (entries.some(entry => entry.isIntersecting)) {
-          const start = () => setLoad(true);
-          if (scrolling) waiting.add(start);
-          else start();
+          // The films are light now, so they are fetched well ahead and are
+          // ready to play the moment they come into view.
+          setLoad(true);
           loader.disconnect();
         }
       },
-      { rootMargin: '200px 0px' }
+      { rootMargin: '1200px 0px' }
     );
 
     const player = new IntersectionObserver(
@@ -96,7 +86,7 @@ export const LazyVideo = ({ src, className, poster, eager, ...props }) => {
         }
         sync();
       },
-      { threshold: [0, 0.3, 0.6, 0.9] }
+      { threshold: [0, 0.2, 0.5, 0.9] }
     );
 
     loader.observe(element);
@@ -125,7 +115,7 @@ export const LazyVideo = ({ src, className, poster, eager, ...props }) => {
       // A still of the first frame stands in until the film is there, so the
       // box is never black.
       poster={poster ?? (src?.startsWith('/') ? src.replace(/\.mp4$/, '.jpg') : undefined)}
-      preload={eager ? 'metadata' : 'none'}
+      preload={eager ? 'metadata' : load ? 'auto' : 'none'}
       onLoadedData={sync}
       {...props}
     >

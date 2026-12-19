@@ -4,7 +4,7 @@ import { ScrollFill } from '~/components/scroll-fill';
 import { Section } from '~/components/section';
 import { Text } from '~/components/text';
 import { ThemeProvider } from '~/components/theme-provider';
-import { useInViewport, useScrollRest } from '~/hooks';
+import { useInViewport } from '~/hooks';
 import { useLocale, useUi } from '~/i18n';
 import { useEffect, useRef } from 'react';
 import styles from './ai-statement.module.css';
@@ -18,10 +18,9 @@ const intro = {
 export const AiStatement = () => {
   const ref = useRef();
   const video = useRef();
-  const close = useInViewport(ref, true, { rootMargin: '700px 0px 700px 0px' });
-  // The film is only fetched and started while the page stands still.
-  const near = useScrollRest(close);
-  const visible = useInViewport(ref, false, { rootMargin: '0px 0px -10% 0px' });
+  // The film is light, so it is fetched well ahead and plays at once.
+  const near = useInViewport(ref, true, { rootMargin: '1500px 0px 1500px 0px' });
+  const visible = useInViewport(ref, false, { rootMargin: '0px 0px 0px 0px' });
   const s = useUi().home.ai;
   const locale = useLocale();
 
