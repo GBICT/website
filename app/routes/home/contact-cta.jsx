@@ -8,12 +8,14 @@ import { Text } from '~/components/text';
 import { Transition } from '~/components/transition';
 import { useFetcher } from '@remix-run/react';
 import { useUi } from '~/i18n';
+import { useLeadEvent } from '~/utils/track';
 import styles from './contact-cta.module.css';
 
 export const ContactCta = ({ id, visible, sectionRef }) => {
   const fetcher = useFetcher();
   const sending = fetcher.state === 'submitting';
   const data = fetcher.data;
+  useLeadEvent(data?.success, 'home');
   const titleId = `${id}-title`;
   const t = useUi().home.contact;
 

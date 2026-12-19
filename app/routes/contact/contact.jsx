@@ -10,6 +10,7 @@ import { Text } from '~/components/text';
 import { tokens } from '~/components/theme-provider/theme';
 import { Transition } from '~/components/transition';
 import { cssProps, msToNum, numToMs } from '~/utils/style';
+import { useLeadEvent } from '~/utils/track';
 import { useUi } from '~/i18n';
 import { Form, useActionData, useNavigation } from '@remix-run/react';
 import { baseMeta } from '~/utils/meta';
@@ -127,6 +128,7 @@ export async function action({ request, context }) {
 export const Contact = () => {
   const initDelay = tokens.base.durationS;
   const actionData = useActionData();
+  useLeadEvent(actionData?.success, 'contact');
   const { state } = useNavigation();
   const sending = state === 'submitting';
   const t = useUi().contactPage;
