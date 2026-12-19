@@ -295,3 +295,35 @@
     transition: none;
   }
 }
+
+/* Where the browser can tie an animation to the scroll position itself, the
+   row follows the finger exactly, drawn by the browser and not by script. */
+@supports (animation-timeline: view()) {
+  @media (--mediaMobile) and (--mediaUseMotion) {
+    .wrap {
+      view-timeline-name: --branches;
+      view-timeline-axis: block;
+    }
+
+    .list {
+      transition: none;
+      animation: branches-schuif linear both;
+      animation-timeline: --branches;
+      animation-range: contain 0% contain 100%;
+    }
+  }
+}
+
+@keyframes branches-schuif {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(
+      calc((var(--count) - 1) * (var(--cardW) + var(--spaceOuter)) * -1),
+      0,
+      0
+    );
+  }
+}

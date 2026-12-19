@@ -337,3 +337,36 @@
     transition: none;
   }
 }
+
+/* Where the browser can tie an animation to the scroll position itself, the
+   row follows the finger exactly, drawn by the browser and not by script. Fast
+   scrolling then moves the row just as fast, without steps or catching up. */
+@supports (animation-timeline: view()) {
+  @media (--mediaMobile) and (--mediaUseMotion) {
+    .wrap {
+      view-timeline-name: --werkwijze;
+      view-timeline-axis: block;
+    }
+
+    .track {
+      transition: none;
+      animation: werkwijze-schuif linear both;
+      animation-timeline: --werkwijze;
+      animation-range: contain 0% contain 100%;
+    }
+  }
+}
+
+@keyframes werkwijze-schuif {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(
+      calc((var(--count) - 1) * (var(--cardW) + var(--padR)) * -1),
+      0,
+      0
+    );
+  }
+}
